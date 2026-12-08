@@ -172,7 +172,7 @@ Curitiba não tem horário de verão; o offset `-03:00` é fixo.
 
 ### 7.1 Texto (proposta, a aprovar)
 - **Título:** Não perca nada do Natal Europeu
-- **Subtítulo:** Deixe seu contato e receba a programação completa e um lembrete na véspera.
+- **Subtítulo:** Deixe seu contato e receba um lembrete na véspera e as novidades do evento. (A promessa de enviar a programação saiu a pedido do marketing.)
 - **Botão:** Quero receber
 - **Nota abaixo do botão:** A entrada é gratuita e não precisa de inscrição.
 
@@ -191,8 +191,8 @@ Curitiba não tem horário de verão; o offset `-03:00` é fixo.
 
 **Campos ocultos preenchidos pelo JS:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (da URL, persistidos em `sessionStorage`), `referrer`, `t_preenchimento` (segundos entre abrir a página e enviar), `consentimento_versao`.
 
-**Consentimento v3 (LGPD arts. 7º §5º e 8º §4º): dois aceites separados.**
-1. Checkbox obrigatório (evento): "Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber a programação e um lembrete do Natal Europeu, por e-mail e WhatsApp. Posso cancelar quando quiser."
+**Consentimento v4 (LGPD arts. 7º §5º e 8º §4º): dois aceites separados.**
+1. Checkbox obrigatório (evento): "Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber um lembrete e novidades do Natal Europeu, por e-mail e WhatsApp. Posso cancelar quando quiser." (v4)
    A frase sobre armazenamento fora do Brasil saiu do formulário a pedido do marketing (08/12); o aviso continua na política (item 5), mas a transferência internacional não tem mais o consentimento em destaque do art. 33, VIII como base. Levar à revisão jurídica.
 2. Marcar cada instituição (opcional) = consentimento específico para repassar nome e contato a ela. Sem marcação, nenhum repasse.
 

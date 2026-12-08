@@ -4,7 +4,11 @@
     {
       "id": "eunic",
       "nome": "EUNIC Brasil",
-      "logo": { "arquivo": "eunic-brasil.webp", "largura": 300, "altura": 99 },
+      "logo": {
+        "arquivo": "eunic-brasil.webp",
+        "largura": 300,
+        "altura": 99
+      },
       "site": "https://eunic.eu/",
       "instagram": "",
       "nota": "Não existe site nem Instagram do cluster de Curitiba; o link é o da rede global (em inglês)."
@@ -12,46 +16,79 @@
     {
       "id": "instituto-cervantes",
       "nome": "Instituto Cervantes de Curitiba",
-      "logo": { "arquivo": "instituto-cervantes.webp", "largura": 142, "altura": 157 },
+      "logo": {
+        "arquivo": "instituto-cervantes.webp",
+        "largura": 142,
+        "altura": 157
+      },
       "site": "https://curitiba.cervantes.es/",
       "instagram": "https://www.instagram.com/institutocervantescuritiba/",
-      "interesse": { "valor": "Instituto Cervantes", "rotulo": "Espanha · Instituto Cervantes" }
+      "interesse": {
+        "valor": "Instituto Cervantes",
+        "rotulo": "Espanhol · Instituto Cervantes"
+      }
     },
     {
       "id": "alianca-francesa",
       "nome": "Aliança Francesa de Curitiba",
-      "logo": { "arquivo": "alliance-francaise-curitiba.webp", "largura": 245, "altura": 85 },
+      "logo": {
+        "arquivo": "alliance-francaise-curitiba.webp",
+        "largura": 245,
+        "altura": 85
+      },
       "site": "https://afcuritiba.com.br/",
       "instagram": "https://www.instagram.com/af_curitiba/",
-      "interesse": { "valor": "Aliança Francesa", "rotulo": "França · Aliança Francesa" }
+      "interesse": {
+        "valor": "Aliança Francesa",
+        "rotulo": "Francês · Aliança Francesa"
+      }
     },
     {
       "id": "cci-franca-brasil",
       "nome": "Câmara de Comércio França-Brasil · Paraná",
-      "logo": { "arquivo": "cci-franca-brasil.webp", "largura": 270, "altura": 62 },
+      "logo": {
+        "arquivo": "cci-franca-brasil.webp",
+        "largura": 270,
+        "altura": 62
+      },
       "site": "https://www.ccfb.com.br/a-ccifb/parana.html",
       "instagram": "https://www.instagram.com/ccifb_pr/"
     },
     {
       "id": "consulado-italia",
       "nome": "Consulado Geral da Itália em Curitiba",
-      "logo": { "arquivo": "consulado-italia-curitiba.webp", "largura": 193, "altura": 143 },
+      "logo": {
+        "arquivo": "consulado-italia-curitiba.webp",
+        "largura": 193,
+        "altura": 143
+      },
       "site": "https://conscuritiba.esteri.it/pt/",
       "instagram": "https://www.instagram.com/italyincuritiba/"
     },
     {
       "id": "centro-di-cultura-italiana",
       "nome": "Centro di Cultura Italiana PR/SC",
-      "logo": { "arquivo": "centro-di-cultura-italiana.webp", "largura": 220, "altura": 127 },
+      "logo": {
+        "arquivo": "centro-di-cultura-italiana.webp",
+        "largura": 220,
+        "altura": 127
+      },
       "site": "https://www.cciprsc.com.br/",
       "instagram": "https://www.instagram.com/centrodiculturaitaliana/",
-      "interesse": { "valor": "Centro di Cultura Italiana", "rotulo": "Itália · Centro di Cultura Italiana" },
+      "interesse": {
+        "valor": "Centro di Cultura Italiana",
+        "rotulo": "Italiano · Centro di Cultura Italiana"
+      },
       "nota": "Linkar só a raiz do domínio: os caminhos internos dão 404."
     },
     {
       "id": "apipr",
       "nome": "APIPR · Associação de Professores de Italiano do Paraná",
-      "logo": { "arquivo": "apipr.webp", "largura": 188, "altura": 125 },
+      "logo": {
+        "arquivo": "apipr.webp",
+        "largura": 188,
+        "altura": 125
+      },
       "site": "",
       "instagram": "https://www.instagram.com/apipr.oficial/",
       "nota": "A associação não tem site próprio."
@@ -59,39 +96,61 @@
     {
       "id": "consulado-polonia",
       "nome": "Consulado Geral da Polônia em Curitiba",
-      "logo": { "arquivo": "consulado-polonia-curitiba.webp", "largura": 209, "altura": 151 },
+      "logo": {
+        "arquivo": "consulado-polonia-curitiba.webp",
+        "largura": 209,
+        "altura": 151
+      },
       "site": "https://www.gov.pl/web/brasil/consulado-geral-da-repblica-da-polnia-em-curitiba",
       "instagram": "https://www.instagram.com/consuladopoloniacuritiba/",
-      "interesse": { "valor": "Consulado da Polônia", "rotulo": "Polônia · Consulado Geral" }
+      "interesse": {
+        "valor": "Consulado da Polônia",
+        "rotulo": "Polonês · Consulado Geral da Polônia"
+      }
     },
     {
       "id": "consulado-portugal",
       "nome": "Consulado de Portugal em Curitiba",
-      "logo": { "arquivo": "consulado-portugal-curitiba.webp", "largura": 278, "altura": 74 },
+      "logo": {
+        "arquivo": "consulado-portugal-curitiba.webp",
+        "largura": 278,
+        "altura": 74
+      },
       "site": "https://curitiba.consuladoportugal.mne.gov.pt/",
       "instagram": "https://www.instagram.com/portugalemcuritiba/",
-      "interesse": { "valor": "Consulado de Portugal", "rotulo": "Portugal · Consulado" },
+      "interesse": {
+        "valor": "Consulado de Portugal",
+        "rotulo": "Português de Portugal · Consulado"
+      },
       "nota": "Em 08/12/2026 o site estava fora do ar (erro 503 em toda a plataforma do ministério). Reabrir antes de publicar."
     },
     {
       "id": "ufpr",
       "nome": "UFPR · Universidade Federal do Paraná",
-      "logo": { "arquivo": "ufpr.webp", "largura": 202, "altura": 137 },
+      "logo": {
+        "arquivo": "ufpr.webp",
+        "largura": 202,
+        "altura": 137
+      },
       "site": "https://ufpr.br/",
       "instagram": "https://www.instagram.com/ufpr_oficial/"
     },
     {
       "id": "a-fabrika",
       "nome": "A Fábrika",
-      "logo": { "arquivo": "a-fabrika.webp", "largura": 196, "altura": 97 },
+      "logo": {
+        "arquivo": "a-fabrika.webp",
+        "largura": 196,
+        "altura": 97
+      },
       "site": "http://afabrika.com.br/",
       "instagram": "",
       "nota": "O site só abre em http: em https dá erro de certificado. Sem Instagram oficial confirmado."
     }
   ],
   "privacidade": {
-    "versao": "3",
-    "data": "8 de dezembro de 2026",
+    "versao": "4",
+    "data": "9 de dezembro de 2026",
     "administradora": "Aliança Francesa de Curitiba (Associação de Cultura Franco-Brasileira de Curitiba)",
     "contato": "contato@afcuritiba.com.br",
     "apagarAte": "12 de março de 2027",

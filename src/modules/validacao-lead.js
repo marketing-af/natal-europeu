@@ -42,6 +42,12 @@ export const REGRAS = {
       ? 'Informe o WhatsApp com DDD, como (41) 99999-9999.'
       : '';
   },
+  // Na página o campo é obrigatório: sem instituição marcada, o contato não vai
+  // para ninguém. O Code.gs aceita vazio (grava sem repasse), por isso esta regra
+  // não está espelhada lá.
+  interesses(d) {
+    return d.interesses && d.interesses.length ? '' : 'Marque pelo menos uma instituição.';
+  },
   consentimento(d) {
     return d.consentimento ? '' : 'Precisamos da sua autorização para entrar em contato.';
   },

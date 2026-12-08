@@ -104,7 +104,7 @@
         <a href="#local">Local</a>
         <a href="#parceiros">Quem realiza</a>
       </nav>
-      <a class="botao botao--ouro botao--p" href="#inscricao" data-so-estado="antes durante">Quero receber</a>
+      <a class="botao botao--ouro botao--p" href="#inscricao">Quero aprender</a>
     </header>
 
     <main id="conteudo">
@@ -190,9 +190,9 @@
           </div>
 
           <div class="hero__acoes">
-            <a class="botao botao--ouro botao--brilho" href="#inscricao" data-so-estado="antes">Quero receber novidades</a>
+            <a class="botao botao--ouro botao--brilho" href="#inscricao" data-so-estado="antes">Quero aprender um idioma</a>
             <a class="botao botao--ouro botao--brilho" href="#local" data-so-estado="durante">Como chegar</a>
-            <a class="botao botao--ouro" href="#parceiros" data-so-estado="depois">Conhecer as instituições</a>
+            <a class="botao botao--ouro" href="#inscricao" data-so-estado="depois">Quero aprender um idioma</a>
             <a class="botao botao--contorno" href="#programacao" data-so-estado="antes durante">Ver programação</a>
           </div>
         </div>
@@ -241,19 +241,11 @@
       <section class="secao secao--escura inscricao" id="inscricao" aria-labelledby="t-inscricao">
         <div class="largura inscricao__grade">
           <div class="inscricao__texto" data-reveal>
-            <h2 id="t-inscricao">
-              <span data-so-estado="antes durante">Não perca nada do Natal Europeu</span>
-              <span data-so-estado="depois">O Natal Europeu 2026 já aconteceu</span>
-            </h2>
-            <p data-so-estado="antes">
-              Deixe seu contato e receba um lembrete na véspera e as novidades do evento.
+            <h2 id="t-inscricao">Quer aprender um dos idiomas do Natal Europeu?</h2>
+            <p>
+              Deixe seu contato e marque as instituições que te interessam. Elas entram em contato com você
+              para contar sobre os cursos e as próximas atividades.
             </p>
-            <p data-so-estado="durante">Deixe seu contato e receba as novidades do Natal Europeu.</p>
-            <p data-so-estado="depois">
-              O cadastro desta edição está encerrado. Para saber de cursos e dos próximos eventos, acompanhe
-              as instituições que realizaram o Natal Europeu.
-            </p>
-            <p data-so-estado="depois"><a class="botao botao--ouro" href="#parceiros">Conhecer as instituições</a></p>
             <ul class="inscricao__fatos" data-so-estado="antes durante">
               <li><svg aria-hidden="true"><use href="#i-estrela" /></svg>Sábado, 12 de dezembro, das 11h às 18h</li>
               <li><svg aria-hidden="true"><use href="#i-estrela" /></svg>Espaço A Fabrika, no Alto da XV</li>
@@ -261,7 +253,7 @@
             </ul>
           </div>
 
-          <div class="cartao-form" data-reveal data-so-estado="antes durante">
+          <div class="cartao-form" data-reveal>
             <form class="form" data-form-lead novalidate>
               <div class="campo">
                 <label for="f-nome">Seu nome</label>
@@ -282,22 +274,20 @@
               </div>
 
               <fieldset class="campo">
-                <legend>Quer também receber novidades das instituições? <span class="campo__opcional">opcional</span></legend>
+                <legend>Quais instituições você quer que entrem em contato?</legend>
                 <div class="opcoes">
                   <!-- %INTERESSES% -->
                 </div>
-                <p class="campo__ajuda">
-                  Ao marcar uma instituição, você autoriza o repasse do seu nome e contato a ela, para que
-                  envie informações sobre seus cursos e eventos.
-                </p>
+                <p class="campo__erro" id="erro-interesses" aria-live="polite"></p>
+                <p class="campo__ajuda">Seu contato vai só para as instituições que você marcar.</p>
               </fieldset>
 
               <div class="campo campo--consentimento">
                 <label class="consentimento" for="f-consentimento">
                   <input id="f-consentimento" name="consentimento" type="checkbox" required aria-describedby="erro-consentimento" />
                   <span>
-                    Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber um lembrete e
-                    novidades do Natal Europeu, por e-mail e WhatsApp.
+                    Tenho 18 anos ou mais e autorizo o repasse do meu nome, e-mail e WhatsApp às instituições
+                    que marquei, para que entrem em contato comigo sobre seus cursos e atividades.
                     Posso cancelar quando quiser.
                     <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>
                   </span>
@@ -315,9 +305,9 @@
 
               <p class="form__aviso" data-aviso role="alert" hidden></p>
 
-              <button class="botao botao--vinho botao--largo" type="submit" data-rotulo-padrao="Quero receber">
+              <button class="botao botao--vinho botao--largo" type="submit" data-rotulo-padrao="Quero que entrem em contato">
                 <span class="botao__girador" aria-hidden="true"></span>
-                <span data-rotulo>Quero receber</span>
+                <span data-rotulo>Quero que entrem em contato</span>
               </button>
               <p class="form__nota">O cadastro é opcional: a entrada é gratuita e não precisa de inscrição.</p>
               <noscript><p class="form__aviso">Para se cadastrar, ative o JavaScript do navegador.</p></noscript>
@@ -327,9 +317,9 @@
               <div class="sucesso__estrelas" data-estrelas aria-hidden="true"></div>
               <svg class="sucesso__icone" aria-hidden="true"><use href="#i-estrela" /></svg>
               <h3 tabindex="-1">Pronto, <span data-primeiro-nome></span>!</h3>
-              <p data-so-estado="antes">Nos vemos no sábado, 12 de dezembro, a partir das 11h.</p>
-              <p data-so-estado="durante">Estamos esperando você no Espaço A Fabrika até as 18h.</p>
-              <p data-so-estado="depois">Avisaremos você das próximas novidades.</p>
+              <p>As instituições que você escolheu vão entrar em contato.</p>
+              <p data-so-estado="antes">E nos vemos no sábado, 12 de dezembro, a partir das 11h.</p>
+              <p data-so-estado="durante">E estamos esperando você no Espaço A Fabrika até as 18h.</p>
               <details class="agenda" data-so-estado="antes">
                 <summary class="botao botao--vinho"><svg aria-hidden="true"><use href="#i-agenda" /></svg>Adicionar à agenda</summary>
                 <div class="agenda__opcoes">
@@ -393,9 +383,9 @@
             </div>
           </div>
 
-          <div class="chamada" data-reveal data-so-estado="antes durante">
-            <p>Quer receber um lembrete do evento?</p>
-            <a class="botao botao--vinho" href="#inscricao">Quero receber</a>
+          <div class="chamada" data-reveal>
+            <p>Gostou? Quer aprender um desses idiomas?</p>
+            <a class="botao botao--vinho" href="#inscricao">Deixar meu contato</a>
           </div>
         </div>
       </section>

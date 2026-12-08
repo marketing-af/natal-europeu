@@ -36,7 +36,9 @@ export const REGRAS = {
     return '';
   },
   whatsapp(d) {
-    return normalizaWhatsapp(d.whatsapp) === null
+    const numero = normalizaWhatsapp(d.whatsapp);
+    if (numero === '') return 'Informe seu WhatsApp com DDD.';
+    return numero === null
       ? 'Informe o WhatsApp com DDD, como (41) 99999-9999.'
       : '';
   },

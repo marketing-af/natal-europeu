@@ -184,15 +184,16 @@ Curitiba não tem horário de verão; o offset `-03:00` é fixo.
 |---|---|---|---|---|
 | `nome` | Seu nome | text | sim | 2–80 caracteres, trim |
 | `email` | E-mail | email | sim | formato válido, trim, minúsculas |
-| `whatsapp` | WhatsApp | tel | não | máscara `(41) 99999-9999`; 10–11 dígitos; guarda só os dígitos com DDI `55` |
+| `whatsapp` | WhatsApp | tel | **sim** | máscara `(41) 99999-9999`; 10–11 dígitos; guarda só os dígitos com DDI `55` |
 | `interesses` | Quer também receber novidades das instituições? | checkbox múltiplo | não | Uma opção por instituição que oferece cursos ou atendimento ao público (Instituto Cervantes, Aliança Francesa, Centro di Cultura Italiana, Consulado da Polônia, Consulado de Portugal), vindas de `instituicoes.json`. Marcar = autorizar o repasse do contato àquela instituição. |
 | `consentimento` | (texto abaixo) | checkbox | **sim** | nunca pré-marcado |
 | `empresa` | — | text oculto | — | **honeypot**: invisível (fora da tela, `tabindex="-1"`, `autocomplete="off"`). Se vier preenchido, é bot. |
 
 **Campos ocultos preenchidos pelo JS:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (da URL, persistidos em `sessionStorage`), `referrer`, `t_preenchimento` (segundos entre abrir a página e enviar), `consentimento_versao`.
 
-**Consentimento v2 (LGPD arts. 7º §5º, 8º §4º e 33, VIII): dois aceites separados.**
-1. Checkbox obrigatório (evento): "Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber a programação e um lembrete do Natal Europeu, por e-mail e, se eu informar, por WhatsApp. **Os dados ficam em uma planilha do Google, que pode guardá-los fora do Brasil.** Posso cancelar quando quiser."
+**Consentimento v3 (LGPD arts. 7º §5º e 8º §4º): dois aceites separados.**
+1. Checkbox obrigatório (evento): "Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber a programação e um lembrete do Natal Europeu, por e-mail e WhatsApp. Posso cancelar quando quiser."
+   A frase sobre armazenamento fora do Brasil saiu do formulário a pedido do marketing (08/12); o aviso continua na política (item 5), mas a transferência internacional não tem mais o consentimento em destaque do art. 33, VIII como base. Levar à revisão jurídica.
 2. Marcar cada instituição (opcional) = consentimento específico para repassar nome e contato a ela. Sem marcação, nenhum repasse.
 
 Removido o campo "já estudou" (minimização de dados). Do referrer, só o domínio.

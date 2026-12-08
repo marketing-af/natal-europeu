@@ -112,7 +112,7 @@ test('dados inválidos: devolve o campo e a mensagem, sem gravar', () => {
 
 test('as mensagens de erro são as mesmas da página', async () => {
   const { validaLead } = await import('../src/modules/validacao-lead.js');
-  const casos = [{ nome: 'A' }, { nome: 'x'.repeat(81) }, { email: '' }, { email: 'ana@' }, { whatsapp: '4199' }, { consentimento: '' }];
+  const casos = [{ nome: 'A' }, { nome: 'x'.repeat(81) }, { email: '' }, { email: 'ana@' }, { whatsapp: '4199' }, { whatsapp: '' }, { consentimento: '' }];
   for (const caso of casos) {
     const dados = { ...base(), ...caso };
     const pagina = validaLead({ ...dados, consentimento: dados.consentimento === 'on' });
@@ -132,9 +132,10 @@ test('sem instituição marcada, a coluna interesses fica vazia (nenhum repasse)
   assert.equal(ultima().interesses, '');
 });
 
-test('WhatsApp é opcional', () => {
-  assert.deepEqual(envia({ whatsapp: '' }), { ok: true });
-  assert.equal(ultima().whatsapp, '');
+test('WhatsApp é obrigatório', () => {
+  assert.equal(envia({ whatsapp: '' }).campo, 'whatsapp');
+  assert.equal(envia({ whatsapp: undefined }).campo, 'whatsapp');
+  assert.equal(linhas.length, 1);
 });
 
 test('texto que começa com = + - @ não vira fórmula', () => {

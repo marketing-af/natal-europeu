@@ -114,7 +114,9 @@ function valida_(p) {
     return { campo: 'email', erro: 'Confira o e-mail: parece incompleto.' };
   }
 
-  if (normalizaWhatsapp_(p.whatsapp) === null) {
+  const whatsapp = normalizaWhatsapp_(p.whatsapp);
+  if (whatsapp === '') return { campo: 'whatsapp', erro: 'Informe seu WhatsApp com DDD.' };
+  if (whatsapp === null) {
     return { campo: 'whatsapp', erro: 'Informe o WhatsApp com DDD, como (41) 99999-9999.' };
   }
 

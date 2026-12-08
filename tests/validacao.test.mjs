@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { REGRAS, errosDoLead, normalizaWhatsapp, validaLead } from '../src/modules/validacao-lead.js';
 
-const valido = { nome: 'Ana Teste', email: 'ana@exemplo.com.br', whatsapp: '', consentimento: true };
+const valido = { nome: 'Ana Teste', email: 'ana@exemplo.com.br', whatsapp: '(41) 99999-0000', consentimento: true };
 
 test('lead mínimo válido não tem erros', () => {
   assert.deepEqual(errosDoLead(valido), {});
@@ -28,7 +28,7 @@ test('e-mail: obrigatório e com formato plausível', () => {
   assert.ok(REGRAS.email({ email: `${'a'.repeat(115)}@x.com` }), 'mais de 120 caracteres');
 });
 
-test('WhatsApp: opcional; com DDD; devolve dígitos com 55', () => {
+test('WhatsApp: obrigatório; com DDD; devolve dígitos com 55', () => {
   assert.equal(normalizaWhatsapp(''), '');
   assert.equal(normalizaWhatsapp(undefined), '');
   assert.equal(normalizaWhatsapp('(41) 99999-0000'), '5541999990000');
@@ -37,7 +37,9 @@ test('WhatsApp: opcional; com DDD; devolve dígitos com 55', () => {
   assert.equal(normalizaWhatsapp('5541999990000'), '5541999990000');
   assert.equal(normalizaWhatsapp('99999-0000'), null, 'sem DDD');
   assert.equal(normalizaWhatsapp('419999900001234'), null, 'dígitos demais');
-  assert.equal(REGRAS.whatsapp({ whatsapp: '' }), '');
+  assert.ok(REGRAS.whatsapp({ whatsapp: '' }), 'vazio é erro');
+  assert.ok(REGRAS.whatsapp({}), 'ausente é erro');
+  assert.equal(REGRAS.whatsapp({ whatsapp: '(41) 99999-0000' }), '');
   assert.ok(REGRAS.whatsapp({ whatsapp: '4199' }));
 });
 
@@ -53,7 +55,7 @@ test('consentimento é obrigatório', () => {
 });
 
 test('validaLead devolve o primeiro erro, na ordem dos campos', () => {
-  assert.deepEqual(Object.keys(errosDoLead({})), ['nome', 'email', 'consentimento']);
+  assert.deepEqual(Object.keys(errosDoLead({})), ['nome', 'email', 'whatsapp', 'consentimento']);
   assert.equal(validaLead({}).campo, 'nome');
   assert.equal(validaLead({ ...valido, email: 'x' }).campo, 'email');
   assert.equal(validaLead({ ...valido, whatsapp: '12' }).campo, 'whatsapp');

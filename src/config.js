@@ -19,7 +19,8 @@ export const FIM_MS = Date.parse(EVENTO.fim);
 
 // Versão do texto de consentimento exibido no formulário. Mudou o texto, mude a versão.
 // v1: só a Aliança Francesa. v2 (08/12/2026): evento + instituições marcadas pela pessoa.
-export const CONSENTIMENTO_VERSAO = 'v2';
+// v3 (08/12/2026): WhatsApp obrigatório; sem a frase sobre dados fora do Brasil.
+export const CONSENTIMENTO_VERSAO = 'v3';
 
 // Endpoint do Apps Script. Vazio em dev/preview local: usa o simulador do vite.config.js.
 export const LEADS_ENDPOINT = import.meta.env.VITE_LEADS_ENDPOINT || '';

@@ -305,10 +305,12 @@
                 <p class="campo__erro" id="erro-consentimento" aria-live="polite"></p>
               </div>
 
-              <!-- honeypot: invisível para pessoas; robôs preenchem e são descartados -->
+              <!-- honeypot: invisível para pessoas; robôs preenchem e são descartados.
+                   Nome e rótulo sem sentido de propósito: com "empresa", o preenchimento
+                   automático do Chrome enchia o campo e cadastros reais eram descartados. -->
               <div class="pote" aria-hidden="true">
-                <label for="f-empresa">Empresa (não preencha)</label>
-                <input id="f-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off" />
+                <label for="f-xq7">Deixe em branco</label>
+                <input id="f-xq7" name="xq7_campo" type="text" tabindex="-1" autocomplete="one-time-code" />
               </div>
 
               <p class="form__aviso" data-aviso role="alert" hidden></p>

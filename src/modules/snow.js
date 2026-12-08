@@ -16,11 +16,13 @@ export function iniciaNeve(canvas) {
 
   const sorteia = (min, max) => min + Math.random() * (max - min);
 
-  function novoFloco(espalhado) {
+  // inicio: a neve começa a cair do alto (parte dos flocos já espalhada na tela,
+  // o resto acima dela), em vez de surgir toda de uma vez.
+  function novoFloco(inicio) {
     const raio = sorteia(0.7, 3);
     return {
       x: sorteia(0, largura),
-      y: espalhado ? sorteia(0, altura) : -raio * 2,
+      y: inicio ? sorteia(-altura * 0.7, altura) : -raio * 2,
       raio,
       queda: sorteia(14, 26) * (0.5 + raio / 2.2), // px/s: floco maior cai mais rápido
       balanco: sorteia(6, 22),
@@ -32,13 +34,25 @@ export function iniciaNeve(canvas) {
 
   function redimensiona() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const [larguraAntes, alturaAntes] = [largura, altura];
     largura = canvas.clientWidth;
     altura = canvas.clientHeight;
+    if (!largura || !altura) return;
+
+    // a área mudou (fontes, barra do navegador no celular): redistribui os flocos
+    // na nova área, para não ficarem amontoados onde a área antiga terminava
+    if (larguraAntes && alturaAntes) {
+      for (const f of flocos) {
+        f.x *= largura / larguraAntes;
+        f.y *= altura / alturaAntes;
+      }
+    }
     canvas.width = Math.round(largura * dpr);
     canvas.height = Math.round(altura * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const alvo = largura < 700 ? 50 : 120;
+    // densidade pela área: ~35 flocos num celular, até 120 num monitor grande
+    const alvo = Math.round(Math.min(120, Math.max(30, (largura * altura) / 8500)));
     while (flocos.length < alvo) flocos.push(novoFloco(true));
     flocos.length = alvo;
   }

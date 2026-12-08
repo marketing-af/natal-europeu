@@ -1,0 +1,22 @@
+# dependências e build
+node_modules/
+dist/
+.vite/
+
+# ambiente
+.env
+.env.*
+!.env.example
+
+# dados de leads: nunca versionar
+*.csv
+*.xlsx
+*.xls
+leads*/
+exports/
+
+# sistema / editor
+.DS_Store
+.vscode/
+.idea/
+*.log

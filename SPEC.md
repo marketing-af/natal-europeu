@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Rascunho v0.1, aguardando aprovação |
+| **Status** | v0.2 · Fase 1 implementada na `dev` em 08/12, ainda não publicada |
 | **Data** | 08/12/2026 (terça) |
 | **Dono** | Marketing, Aliança Francesa de Curitiba |
 | **Branch** | `dev` |
@@ -17,7 +17,7 @@ Regras de trabalho (git, código, LGPD, tom): [DIRETRIZES.md](DIRETRIZES.md).
 O **Natal Europeu 2026** é um evento gratuito realizado pelo cluster **EUNIC Brasil** em Curitiba, com Aliança Francesa, Centro di Cultura Italiana, Instituto Cervantes, consulados e parceiros.
 
 - **Quando:** sábado, 12 de dezembro de 2026, das 11h às 18h
-- **Onde:** Espaço A Fabrika
+- **Onde:** Espaço A Fabrika, Rua Fernando Amaro, 154, Alto da XV
 - **O quê:** feirinha gastronômica e criativa; teatro, corais e música; aulas experimentais de idiomas; ateliês de vinho e de trabalhos manuais para crianças e adultos
 - **Entrada:** gratuita, sem inscrição
 
@@ -80,7 +80,7 @@ O tráfego deve chegar principalmente pelo celular (Instagram, WhatsApp, QR code
 Ordem das seções, de cima para baixo. A navegação é uma barra fixa compacta com âncoras para Programação, Local e o CTA "Quero receber".
 
 ### S1: Hero
-- **Conteúdo:** "Natal" (script, creme) + "EUROPEU" (serif caixa-alta, dourado) · ornamento divisor · "Sábado, 12 de dezembro" · "11h às 18h · Espaço A Fabrika" · selo **ENTRADA GRATUITA** · countdown (§6)
+- **Conteúdo:** "Natal" (script, creme) + "EUROPEU" (serif caixa-alta, dourado), os dois como imagem recortada do próprio Canva para manter o lettering exato · ornamento divisor · "Sábado, 12 de dezembro" · "11h às 18h · Espaço A Fabrika" · selo **ENTRADA GRATUITA** · countdown (§6)
 - **CTAs:** primário "Quero receber a programação" (âncora para o formulário, S3); secundário "Ver programação" (âncora para S4)
 - **Visual:** fundo vinho com textura sutil; ilustração do mercado de Natal nas laterais (barracas, casas europeias, árvore iluminada), igual à arte 1920×1080 do Canva; estrelas ✦ douradas
 - **Animação:** entrada escalonada (script → EUROPEU → data → selo → countdown), neve em canvas por cima da ilustração, estrelas piscando
@@ -93,7 +93,7 @@ Quatro cards com ícone de traço dourado, mesmos textos do post 1080×1350:
 3. Aulas experimentais de idiomas
 4. Ateliês de vinhos e de trabalhos manuais para crianças e adultos
 
-Reveal escalonado ao entrar na viewport; hover/toque com leve elevação e brilho dourado.
+Reveal escalonado ao entrar na viewport; hover/toque com leve elevação e brilho dourado. Cada card leva à programação já filtrada (o da feirinha leva aos expositores).
 
 ### S3: Formulário de lead
 Especificação completa na §7. Fica **antes** da programação para pegar quem decide rápido, e é repetido como CTA no fim da programação.
@@ -103,7 +103,8 @@ Especificação completa na §7. Fica **antes** da programação para pegar quem
 - **Filtros por chips:** Todas · Cultura e apresentações · Palestras e oficinas · Idiomas · Ateliês criativos · Gastronomia e feira
 - **Filtro secundário por país:** Todos · França · Itália · Espanha
 - **Item:** horário (destaque) · título · local · país (tag colorida discreta, sem emoji de bandeira) · público/faixa etária quando houver
-- Ordenação por horário de início; atividades simultâneas ficam lado a lado no desktop
+- Ordenação por horário de início, em duas colunas no desktop
+- No dia do evento, a atividade em andamento ganha o selo "Agora" e as encerradas ficam esmaecidas
 - Transição entre filtros com View Transitions API (fallback: fade)
 - Subseção **Expositores da feira** (Artesanato / Gastronomia)
 - Dados em `src/data/programacao.json`, com o schema abaixo. Conteúdo-base no Anexo A.
@@ -125,7 +126,7 @@ Especificação completa na §7. Fica **antes** da programação para pegar quem
 ```
 
 ### S5: Onde acontece
-- Endereço do Espaço A Fabrika (**pendente**, §13) + botão **Como chegar** (link do Google Maps)
+- Endereço: Rua Fernando Amaro, 154 · Alto da XV · Curitiba (fonte: site da A Fabrika; confirmar, §13) + botão **Como chegar** (link do Google Maps)
 - Lista dos espaços (Canva, "Onde acontece"):
   - Teatro Fabrika: música, corais e teatro
   - Feira: gastronomia, artesanato e DJ
@@ -135,10 +136,10 @@ Especificação completa na §7. Fica **antes** da programação para pegar quem
   - Sala 4 Itália: oficina de enfeites
   - Sala 5 Itália: idioma e cultura italiana
   - Sala do Instituto Cervantes: aulas de espanhol
-- Botão **Adicionar à agenda**: Google Calendar (link `render?action=TEMPLATE`) + arquivo `.ics` (Apple/Outlook), gerados no front
+- Botão **Adicionar à agenda**: Google Calendar (link `render?action=TEMPLATE`) + arquivo `.ics` estático em `public/` (Apple/Outlook)
 
 ### S6: Realização e parceiros
-Logos da página 2 do Canva, em grade, monocromáticos no hover-off e coloridos no hover (no mobile, sempre coloridos):
+Logos da página 2 do Canva, sempre coloridos, sobre o mesmo creme do cartão do Canva (`#EADED3`). Foram recortados da arte, então trazem esse fundo embutido:
 EUNIC Brasil · Alliance Française Curitiba · Consulado-Geral da Itália em Curitiba · Centro di Cultura Italiana · Consulado de Portugal em Curitiba · Consulado-Geral da República da Polônia em Curitiba · Instituto Cervantes · UFPR · APIPR (Associação de Professores de Italiano do Paraná) · A Fábrika · CCI França Brasil
 
 ### S7: Rodapé
@@ -159,10 +160,11 @@ Curitiba não tem horário de verão; o offset `-03:00` é fixo.
 
 **Regras:**
 - O cálculo usa `Date.now()` contra o timestamp absoluto (UTC), então funciona para visitante em qualquer fuso.
-- O tick é alinhado à virada do segundo (`setTimeout` até o próximo segundo cheio, depois `setInterval(1000)`). Com a aba oculta ele pausa e, ao voltar, recalcula na hora.
+- O tick é alinhado à virada do segundo (um `setTimeout` reagendado a cada segundo, para não acumular atraso). Com a aba oculta ele pausa e, ao voltar, recalcula na hora.
+- O tempo restante é arredondado para cima: a contagem mostra 1 s até o instante da abertura.
 - **Animação:** flip/slide vertical só no dígito que mudou. Com `prefers-reduced-motion`, a troca é direta.
 - **Acessibilidade:** os dígitos visuais ficam com `aria-hidden="true"`. Um texto `sr-only` com `aria-live="polite"` é atualizado **uma vez por minuto** ("Faltam 3 dias, 4 horas e 12 minutos"), para não inundar o leitor de tela.
-- **Teste:** o parâmetro `?now=2026-12-12T14:30:00-03:00` força o "agora". Funciona só em dev e preview; o build de produção ignora.
+- **Teste:** o parâmetro `?now=2026-12-12T14:30:00-03:00` força o "agora". Funciona só em `localhost` (dev e preview); no site publicado é ignorado.
 - **Fallback sem JS:** o HTML já vem com "Sábado, 12 de dezembro · 11h às 18h"; o countdown é melhoria progressiva.
 
 ---
@@ -225,7 +227,7 @@ Se os leads forem compartilhados com os parceiros EUNIC, o texto **precisa** nom
 
 **`doPost(e)` (versionado em `apps-script/Code.gs`):**
 1. Lê `e.parameter`.
-2. **Antispam:** honeypot `empresa` preenchido ou `t_preenchimento` < 3 s → responde `{ ok: true }` **sem gravar** (o bot não fica sabendo).
+2. **Antispam:** honeypot `empresa` preenchido, ou `t_preenchimento` ausente ou menor que 3 s → responde `{ ok: true }` **sem gravar** (o bot não fica sabendo).
 3. **Valida de novo no servidor** as mesmas regras da §7.2. Se falhar: `{ ok: false, campo, erro }`.
 4. **Proteção contra fórmula:** valor que começa com `=`, `+`, `-` ou `@` recebe o prefixo `'` antes de gravar.
 5. `LockService.getScriptLock().waitLock(10000)` → verifica duplicidade (`TextFinder` na coluna `email`) → `appendRow` → libera o lock.
@@ -242,7 +244,7 @@ Se os leads forem compartilhados com os parceiros EUNIC, o texto **precisa** nom
 Origem: Canva "Natal Europeu 2026 | Materiais", principalmente a arte 1920×1080 (pág. 28), o story 1080×2160 (pág. 29), o post (pág. 1) e o cartaz de programação (pág. 3).
 
 ### 8.1 Paleta
-Cores amostradas das miniaturas do Canva. **Confirmar os hex exatos no Canva** antes do merge em `main`.
+Cores medidas nas artes exportadas do Canva em resolução cheia. O creme `#F4E3C5` e o ouro `#D09E42` são exatamente os do lettering.
 
 | Token | Hex | Uso |
 |---|---|---|
@@ -259,15 +261,14 @@ Cores amostradas das miniaturas do Canva. **Confirmar os hex exatos no Canva** a
 **Contraste:** ouro-500 sobre vinho-900 dá cerca de 7:1 (AAA). Vinho-700 sobre creme-100 dá cerca de 10:1 (AAA). **Ouro sobre creme dá cerca de 2,3:1 e reprova:** dourado sobre fundo claro só como ornamento, nunca em texto.
 
 ### 8.2 Tipografia
-Confirmar no Canva (selecionar o texto → nome da fonte). Se a fonte do Canva não for livre para web, usar o equivalente do Google Fonts.
-
-| Papel | Onde aparece | Candidata (Google Fonts) |
+| Papel | Onde aparece | Solução |
 |---|---|---|
-| Script | "Natal" | a confirmar (próximas: *Allura*, *Pinyon Script*) |
-| Serif display | "EUROPEU", títulos de seção, "Sábado, 12 de dezembro" | a confirmar (próxima: *Playfair Display*) |
-| Sans | horários, locais, botões, corpo | a confirmar (próxima: *Montserrat*) |
+| Script | "Natal" | Imagem recortada do Canva. Nenhuma fonte livre do Google bate com o lettering. |
+| Serif de título | "EUROPEU" | Imagem recortada do Canva |
+| Serif de texto | "Sábado, 12 de dezembro", títulos de seção, selo, números da contagem | *Cormorant Garamond* 500/600 (bate com o Canva) |
+| Sans | horários, locais, botões, corpo | *Montserrat* variável (bate com o Canva) |
 
-Carregamento: `font-display: swap`, só os pesos usados, `preload` da serif do hero.
+As fontes são servidas pelo próprio site (pacotes `@fontsource`), sem chamada ao Google Fonts. Carregamento com `font-display: swap`.
 
 ### 8.3 Elementos gráficos
 - Estrelas ✦ douradas de 4 pontas (SVG)
@@ -325,10 +326,10 @@ Regras técnicas: só `transform`/`opacity`; `will-change` apenas durante a anim
 ## 11. Stack, hospedagem e deploy
 
 - **Build:** Vite, HTML/CSS/JS vanilla. Saída estática em `dist/`.
-- **Hospedagem:** GitHub Pages do repo `marketing-af/natal-europeu`.
-- **Deploy:** GitHub Actions no push em `main` (build e publicação). `dev` não publica. Preview local com `npm run dev` / `npm run preview`.
-- **Domínio:** a definir (§14). Sem domínio próprio, a URL fica `https://marketing-af.github.io/natal-europeu/`, o que exige `base: '/natal-europeu/'` no Vite.
-- **Variáveis:** `VITE_LEADS_ENDPOINT` (URL `/exec` do Apps Script), `VITE_GA4_ID` (opcional). `.env.example` versionado.
+- **Hospedagem:** GitHub Pages do repo `marketing-af/natal-europeu`, servindo a branch `gh-pages`.
+- **Deploy:** na `main`, `npm run deploy` faz o build e envia `dist/` para `gh-pages`. A ideia original era GitHub Actions, mas o token da conta `marketing-af` não tem a permissão `workflow`, necessária para enviar arquivos de Actions. `dev` não publica. Preview local com `npm run dev` / `npm run preview`.
+- **Domínio:** a definir (§14). Sem domínio próprio, a URL fica `https://marketing-af.github.io/natal-europeu/`. O build usa caminhos relativos (`base: './'`), então serve nos dois casos sem mudança.
+- **Variáveis** (em `.env.production.local`, modelo em `.env.example`): `VITE_LEADS_ENDPOINT` (URL `/exec` do Apps Script) e `VITE_POLITICA_URL`, obrigatórias para publicar; `VITE_SITE_URL` (canonical e imagem de compartilhamento); `VITE_GA4_ID` (opcional).
 
 ---
 
@@ -370,8 +371,8 @@ As fontes divergem entre si. **Valor-base** é o que a LP usa até a confirmaç�
 
 | # | Item | Valor-base | Divergência encontrada | Bloqueia? |
 |---|---|---|---|---|
-| 1 | **Endereço do Espaço A Fabrika** e link do Maps | — | Nenhuma fonte traz o endereço | **sim** |
-| 2 | **URL da política de privacidade da AF** | — | — | **sim** |
+| 1 | **Endereço do Espaço A Fabrika** e link do Maps | Rua Fernando Amaro, 154 · Alto da XV | Não está na planilha nem no Canva. Tirado de afabrika.com.br/contato em 08/12. Confirmar. | não |
+| 2 | **URL da política de privacidade da AF** | — | O site da AF só tem a página de política de cookies. O `npm run deploy` recusa publicar sem essa URL. | **sim** |
 | 3 | **Domínio / URL final da LP** | — | Impressos com "QR A CONFIRMAR" dependem dela | **sim** |
 | 4 | Coral Italiano: horário | 13h–13h30 | 13h30 (aba Itália) · 13h (grade do auditório) · "Horário a confirmar" (outra versão do Canva) | não (selo) |
 | 5 | O Pequeno Príncipe: sala | Sala 10 AF | Sala 3 AF (aba França e outra versão do Canva) | não |
@@ -384,7 +385,8 @@ As fontes divergem entre si. **Valor-base** é o que a LP usa até a confirmaç�
 | 12 | Girotondo di Natale: categoria | Palestras e oficinas | "Idiomas" em outra versão do Canva | não |
 | 13 | Expositores | lista do Anexo A | "Bolachas" × "Biscoitos" Vovó Elza · Paisa Café e Bistrô só no Canva · Petit Pavé (planilha: indicado pela Espanha) aparece em artesanato com Tisa Kastrup | não |
 | 14 | Nome do local | "Espaço A Fabrika" / "A Fabrika" | "FABRIKA", "A Fábrika" (logo) | não |
-| 15 | Fontes e hex exatos | §8 | Amostrados das miniaturas | não |
+| 15 | ~~Fontes e hex exatos~~ | §8 | Resolvido em 08/12: cores medidas nas artes exportadas; lettering usado como imagem | — |
+| 16 | **Planilha de leads + Apps Script** | — | Precisa ser criada na conta Google do marketing (passo a passo em `apps-script/README.md`). Sem a URL `/exec`, o deploy recusa publicar. | **sim** |
 
 ---
 

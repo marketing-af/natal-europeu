@@ -16,6 +16,7 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
   - `user.name = marketing-af`
   - `user.email = 288129268+marketing-af@users.noreply.github.com`
 - Repositório: [marketing-af/natal-europeu](https://github.com/marketing-af/natal-europeu) (público, por causa do GitHub Pages gratuito).
+- O token da `marketing-af` no `gh` **não tem a permissão `workflow`**, então não dá para enviar arquivos em `.github/workflows/`. Por isso o deploy é feito por script (ver abaixo), sem GitHub Actions.
 - Remote: `https://marketing-af@github.com/marketing-af/natal-europeu.git`
 - **Credencial:** o helper padrão do `gh` só entrega o token da conta ativa global, então o push falha. Este repo tem um helper **local** que busca o token da `marketing-af` no keyring do `gh`. Num clone novo, configure assim:
   ```bash
@@ -30,8 +31,9 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
 | `main` | Produção: o que está publicado | Só recebe merge de `dev`. Sem commit nem push direto. |
 | `dev` | Integração: trabalho do dia a dia | Branch padrão de trabalho. |
 | `feat/*`, `fix/*` | Opcional, para mudanças maiores | Saem de `dev` e voltam para `dev`. |
+| `gh-pages` | Só o resultado do build, servido pelo GitHub Pages | Nunca editar à mão. Quem escreve nela é o `npm run deploy`. |
 
-- Deploy = merge `dev` → `main` (GitHub Actions publica no GitHub Pages).
+- Deploy = merge `dev` → `main` e, na `main`, `npm run deploy`. O script faz o build e envia `dist/` para `gh-pages`. Ele recusa publicar fora da `main`, com mudanças pendentes ou sem as variáveis obrigatórias.
 - Antes do merge em `main`, rodar o checklist da §7.
 
 ### Commits
@@ -80,25 +82,31 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
 - **Stack:** Vite + HTML/CSS/JS vanilla (módulos ES). Sem framework, sem jQuery, sem biblioteca de animação no MVP. Dependência nova só com justificativa escrita no PR.
 - **Estrutura:**
   ```
-  index.html
+  index.html                # todo o conteúdo fixo da página
+  vite.config.js            # build + simulador local do formulário
   src/
     main.js                 # inicializa os módulos
+    config.js               # datas, endereço, versão do consentimento
     modules/                # um arquivo por feature
-      countdown.js
+      agora.js              # relógio da página (aceita ?now= em localhost)
+      countdown.js          # contagem e estado do evento (antes | durante | depois)
       snow.js
       reveal.js
       programacao.js
       lead-form.js
-      add-to-calendar.js
+      validacao-lead.js     # regras do formulário (espelhadas no Code.gs)
     data/programacao.json
     styles/
       tokens.css            # cores, fontes, espaçamentos (custom properties)
       base.css
       sections/*.css
-    assets/                 # imagens exportadas do Canva (AVIF/WebP + fallback)
-  public/                   # favicon, og-image, robots.txt
-  apps-script/Code.gs       # backend do formulário (cópia versionada)
+    assets/                 # imagens exportadas do Canva
+  public/                   # favicon, og-image, .ics da agenda, robots.txt
+  apps-script/              # backend do formulário (cópia versionada) + passo a passo
+  scripts/deploy.sh         # publicação no GitHub Pages
   ```
+- **Estado do evento:** o `countdown.js` grava `data-estado` no `<html>`. Conteúdo que só vale em um momento leva `data-so-estado="antes"` (ou `durante`, `depois`, ou mais de um) no HTML, e o CSS cuida de mostrar e esconder. Nada de `if` de estado espalhado pelo JS.
+- **Regras do formulário em dois lugares:** `validacao-lead.js` (página e simulador) e `apps-script/Code.gs` (planilha). Mudou um, mude o outro e publique nova versão do script.
 - **CSS:** mobile-first; tokens em custom properties; nada de cor ou fonte "solta" fora de `tokens.css`.
 - **Datas e horários:** sempre ISO 8601 com offset explícito `-03:00` (Curitiba, sem horário de verão). Nunca `new Date('2026-12-12 11:00')` sem offset.
 - **Animações:**
@@ -107,7 +115,7 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
   - Canvas (neve) pausa fora da viewport e com a aba oculta (`visibilitychange`).
 - **Acessibilidade (obrigatória, não é "nice to have"):** HTML semântico, `label` em todo campo, erros ligados por `aria-describedby`, foco visível, navegação completa por teclado, contraste AA, `alt` descritivo (logos: nome da instituição).
 - **Imagens:** AVIF/WebP com fallback, `width`/`height` sempre definidos, `loading="lazy"` fora do hero, hero com `fetchpriority="high"`.
-- **Config:** a URL do Apps Script vem de `VITE_LEADS_ENDPOINT` (`.env`, com `.env.example` versionado).
+- **Config:** `VITE_LEADS_ENDPOINT`, `VITE_POLITICA_URL` e `VITE_SITE_URL` vêm de `.env.production.local` (fora do git; modelo em `.env.example`). Sem endpoint, dev e preview usam o simulador do `vite.config.js`, que não grava nada.
 
 ---
 

@@ -15,10 +15,14 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
 - A identidade de commit já está configurada **localmente** no repo:
   - `user.name = marketing-af`
   - `user.email = 288129268+marketing-af@users.noreply.github.com`
-- Remote (quando o repo for criado): o usuário vai na URL para o credential helper do `gh` usar o token certo.
+- Repositório: [marketing-af/natal-europeu](https://github.com/marketing-af/natal-europeu) (público, por causa do GitHub Pages gratuito).
+- Remote: `https://marketing-af@github.com/marketing-af/natal-europeu.git`
+- **Credencial:** o helper padrão do `gh` só entrega o token da conta ativa global, então o push falha. Este repo tem um helper **local** que busca o token da `marketing-af` no keyring do `gh`. Num clone novo, configure assim:
   ```bash
-  git remote add origin https://marketing-af@github.com/marketing-af/natal-europeu.git
+  git config --local credential.https://github.com.helper ''
+  git config --local --add credential.https://github.com.helper '!f() { test "$1" = get && echo username=marketing-af && echo "password=$(gh auth token --user marketing-af)"; }; f'
   ```
+  A primeira linha (valor vazio) zera os helpers globais só neste repo. O token nunca fica gravado no `.git/config`.
 
 ### Branches
 | Branch | Papel | Regra |

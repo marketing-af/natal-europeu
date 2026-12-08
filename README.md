@@ -30,14 +30,16 @@ Para ver a página em outro momento do evento, acrescente `?now=` ao endereço (
 
 Todos os horários, salas e expositores ficam em [src/data/programacao.json](src/data/programacao.json). Para marcar um item como "a confirmar", use `"aConfirmar": ["inicio"]` (ou `"fim"`, `"local"`).
 
-## Publicar
+## Instituições
 
-1. Configure `.env.production.local` (modelo em [.env.example](.env.example)).
-2. Faça o merge de `dev` em `main`.
-3. Na `main`, rode:
+Logos, links, opções do formulário e a lista da política de privacidade saem de [src/data/instituicoes.json](src/data/instituicoes.json).
+
+## Testes
 
 ```bash
-npm run deploy
+npm test
 ```
 
-O comando faz o build e envia o resultado para a branch `gh-pages`, que o GitHub Pages serve. Ele se recusa a publicar se faltar a URL da planilha ou da política de privacidade.
+## Publicar
+
+A Vercel publica sozinha: merge em `main` vai para produção; push em `dev` gera um preview. A variável `VITE_LEADS_ENDPOINT` precisa estar cadastrada no painel da Vercel.

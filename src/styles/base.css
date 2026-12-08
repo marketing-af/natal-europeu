@@ -148,8 +148,7 @@ html[data-estado='depois'] [data-so-estado]:not([data-so-estado~='depois']) {
   margin-bottom: clamp(28px, 5vw, 48px);
 }
 
-.cabecalho h2,
-.parceiros h2 {
+.cabecalho h2 {
   font: 600 clamp(2rem, 5.4vw, 3rem) / 1.1 var(--fonte-serif);
   letter-spacing: -0.005em;
   color: var(--ouro-500);

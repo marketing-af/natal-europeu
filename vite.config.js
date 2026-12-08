@@ -1,5 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
-import { validaLead, normalizaWhatsapp } from './src/modules/validacao-lead.js';
+import { normalizaWhatsapp, validaLead } from './src/modules/validacao-lead.js';
+import {
+  cartoesDasInstituicoes,
+  instituicoesNaPolitica,
+  opcoesDeInteresse,
+  valoresDeInteresse,
+} from './build/html.js';
+
+const RAIZ = process.cwd();
+const leDados = () => JSON.parse(readFileSync(resolve(RAIZ, 'src/data/instituicoes.json'), 'utf8'));
+const leInstituicoes = () => leDados().instituicoes;
 
 /**
  * Simulador local do Apps Script (dev e preview). Aplica as mesmas regras do
@@ -32,6 +44,7 @@ function simuladorDeLeads() {
       const erro = validaLead({ ...p, consentimento: p.consentimento === 'on' });
       if (erro) return responde({ ok: false, ...erro });
 
+      const aceitos = valoresDeInteresse(leInstituicoes());
       const email = p.email.trim().toLowerCase();
       const duplicado = emails.has(email);
       emails.add(email);
@@ -39,12 +52,16 @@ function simuladorDeLeads() {
         nome: p.nome.trim(),
         email,
         whatsapp: normalizaWhatsapp(p.whatsapp),
-        interesses: p.interesses || '',
-        ja_aluno_af: p.ja_aluno_af || '',
+        interesses: String(p.interesses || '')
+          .split(';')
+          .map((v) => v.trim())
+          .filter((v) => aceitos.includes(v))
+          .join('; '),
         consentimento_versao: p.consentimento_versao,
         utm_source: p.utm_source || '',
         utm_medium: p.utm_medium || '',
         utm_campaign: p.utm_campaign || '',
+        referrer: p.referrer || '',
         duplicado,
       });
       setTimeout(() => responde({ ok: true }), 600);
@@ -59,40 +76,73 @@ function simuladorDeLeads() {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const siteUrl = (env.VITE_SITE_URL || 'https://marketing-af.github.io/natal-europeu/').replace(/\/?$/, '/');
-  const ga4 = env.VITE_GA4_ID || '';
-  const politicaUrl = env.VITE_POLITICA_URL || '';
+  const env = loadEnv(mode, RAIZ, 'VITE_');
 
-  // `npm run deploy` define PUBLICAR=1: não deixa publicar sem o que é obrigatório.
-  const faltando = ['VITE_LEADS_ENDPOINT', 'VITE_POLITICA_URL'].filter((nome) => !env[nome]);
-  if (faltando.length && process.env.PUBLICAR) {
-    throw new Error(`Não dá para publicar sem ${faltando.join(' e ')}. Defina em .env.production.local (modelo em .env.example).`);
-  }
-  if (faltando.length && mode === 'production') {
-    console.warn(`\n[aviso] Build sem ${faltando.join(' e ')}: serve para conferir, não para publicar.\n`);
+  // A Vercel define estas variáveis sozinha durante o build.
+  const ambienteVercel = process.env.VERCEL_ENV || ''; // production | preview | development
+  const dominioVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || '';
+
+  const siteUrl = (
+    env.VITE_SITE_URL ||
+    (dominioVercel ? `https://${dominioVercel}` : 'http://localhost:5173')
+  ).replace(/\/?$/, '/');
+
+  // Produção sem endpoint = formulário que não grava. Melhor o build falhar:
+  // a Vercel mantém no ar a versão anterior e mostra esta mensagem no log.
+  if (!env.VITE_LEADS_ENDPOINT) {
+    const aviso =
+      'VITE_LEADS_ENDPOINT não está definida: o formulário não tem para onde enviar os cadastros. ' +
+      'Na Vercel: Settings → Environment Variables. Passo a passo em apps-script/README.md.';
+    // CI=1 cobre o caso de as variáveis de sistema da Vercel estarem desligadas no projeto.
+    const publicando = ambienteVercel === 'production' || (process.env.CI && ambienteVercel !== 'preview');
+    if (publicando) throw new Error(aviso);
+    if (mode === 'production') console.warn(`\n[aviso] ${aviso}\n`);
   }
 
   return {
-    // Caminhos relativos: o mesmo build serve em /natal-europeu/ (GitHub Pages) ou em domínio próprio.
+    // Caminhos relativos: o mesmo build serve na raiz de um domínio ou em uma subpasta.
     base: './',
+    define: {
+      // Em deploy de preview da Vercel, libera o ?now= para testar os estados do evento.
+      __PREVIA__: JSON.stringify(ambienteVercel === 'preview'),
+    },
     plugins: [
       simuladorDeLeads(),
       {
-        name: 'variaveis-no-html',
-        transformIndexHtml(html) {
-          const tagGa4 = ga4
-            ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4}"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}');</script>`
-            : '';
-          return html
-            .replaceAll('%SITE_URL%', siteUrl)
-            .replaceAll('%POLITICA_URL%', politicaUrl || '#politica-de-privacidade-pendente')
-            .replace('<!-- %GA4% -->', tagGa4);
+        name: 'conteudo-gerado-no-html',
+        transformIndexHtml: {
+          order: 'pre', // antes do Vite, para ele processar as imagens dos trechos gerados
+          handler(html) {
+            const { instituicoes, privacidade } = leDados();
+            const contato = `<a href="mailto:${privacidade.contato}">${privacidade.contato}</a>`;
+            const pronto = html
+              .replaceAll('%SITE_URL%', siteUrl)
+              .replace('<!-- %INSTITUICOES% -->', cartoesDasInstituicoes(instituicoes))
+              .replace('<!-- %INTERESSES% -->', opcoesDeInteresse(instituicoes))
+              .replace('<!-- %INSTITUICOES_DA_POLITICA% -->', instituicoesNaPolitica(instituicoes))
+              .replaceAll('%POLITICA_VERSAO%', privacidade.versao)
+              .replaceAll('%POLITICA_DATA%', privacidade.data)
+              .replaceAll('%POLITICA_ADMINISTRADORA%', privacidade.administradora)
+              .replaceAll('%POLITICA_CONTATO%', contato)
+              .replaceAll('%POLITICA_APAGAR_ATE%', privacidade.apagarAte);
+
+            const sobrou = pronto.match(/<!-- %[A-Z_]+% -->|%(?!VITE_)[A-Z][A-Z_]+%/);
+            if (sobrou) throw new Error(`Marcador sem conteúdo no HTML: ${sobrou[0]}`);
+            return pronto;
+          },
         },
       },
     ],
-    build: { target: 'es2020', assetsInlineLimit: 2048 },
+    build: {
+      target: 'es2020',
+      assetsInlineLimit: 2048,
+      rollupOptions: {
+        input: {
+          index: resolve(RAIZ, 'index.html'),
+          privacidade: resolve(RAIZ, 'privacidade.html'),
+        },
+      },
+    },
     server: { port: 5173, strictPort: false },
   };
 });

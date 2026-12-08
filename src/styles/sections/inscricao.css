@@ -129,6 +129,13 @@
   border-color: var(--erro);
 }
 
+.campo__ajuda {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
 .campo__erro {
   font-size: 0.84rem;
   font-weight: 600;
@@ -205,6 +212,11 @@
   margin: 1px 0 0;
   accent-color: var(--vinho-700);
   cursor: pointer;
+}
+
+.consentimento strong {
+  font-weight: 700;
+  color: var(--tinta);
 }
 
 .consentimento a {

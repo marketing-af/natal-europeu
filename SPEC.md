@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.2 · Fase 1 implementada na `dev` em 08/12, ainda não publicada |
+| **Status** | v0.3 · Fase 1 na `dev`; todas as instituições com o mesmo peso; deploy na Vercel; planilha ligada |
 | **Data** | 08/12/2026 (terça) |
 | **Dono** | Marketing, Aliança Francesa de Curitiba |
 | **Branch** | `dev` |
@@ -17,7 +17,7 @@ Regras de trabalho (git, código, LGPD, tom): [DIRETRIZES.md](DIRETRIZES.md).
 O **Natal Europeu 2026** é um evento gratuito realizado pelo cluster **EUNIC Brasil** em Curitiba, com Aliança Francesa, Centro di Cultura Italiana, Instituto Cervantes, consulados e parceiros.
 
 - **Quando:** sábado, 12 de dezembro de 2026, das 11h às 18h
-- **Onde:** Espaço A Fabrika, Rua Fernando Amaro, 154, Alto da XV
+- **Onde:** Espaço A Fabrika, Rua Fernando Amaro, 60, Alto da XV
 - **O quê:** feirinha gastronômica e criativa; teatro, corais e música; aulas experimentais de idiomas; ateliês de vinho e de trabalhos manuais para crianças e adultos
 - **Entrada:** gratuita, sem inscrição
 
@@ -29,9 +29,9 @@ O **Natal Europeu 2026** é um evento gratuito realizado pelo cluster **EUNIC Br
 
 | | Objetivo | Métrica |
 |---|---|---|
-| **Primário** | Captar leads qualificados para a AF (e parceiros, se aprovado; ver §14) | Nº de leads na planilha · taxa visita→lead |
+| **Primário** | Captar leads para todas as instituições: cada pessoa escolhe de quais quer receber novidades | Nº de leads na planilha · taxa visita→lead |
 | **Secundário** | Informar programação, local e horário e levar público ao evento | Cliques em "Como chegar" e "Adicionar à agenda" · uso dos filtros da programação |
-| **Qualificação** | Saber quem tem interesse em aprender idioma | % de leads com interesse em francês, italiano ou espanhol |
+| **Qualificação** | Saber o interesse por instituição | Leads por instituição marcada |
 
 Metas numéricas: a definir pelo marketing.
 
@@ -138,12 +138,11 @@ Especificação completa na §7. Fica **antes** da programação para pegar quem
   - Sala do Instituto Cervantes: aulas de espanhol
 - Botão **Adicionar à agenda**: Google Calendar (link `render?action=TEMPLATE`) + arquivo `.ics` estático em `public/` (Apple/Outlook)
 
-### S6: Realização e parceiros
-Logos da página 2 do Canva, sempre coloridos, sobre o mesmo creme do cartão do Canva (`#EADED3`). Foram recortados da arte, então trazem esse fundo embutido:
-EUNIC Brasil · Alliance Française Curitiba · Consulado-Geral da Itália em Curitiba · Centro di Cultura Italiana · Consulado de Portugal em Curitiba · Consulado-Geral da República da Polônia em Curitiba · Instituto Cervantes · UFPR · APIPR (Associação de Professores de Italiano do Paraná) · A Fábrika · CCI França Brasil
+### S6: Quem realiza
+**Nenhuma instituição tem destaque.** As 11 aparecem em cartões iguais (logo, nome, links para site e Instagram oficiais), gerados no build a partir de `src/data/instituicoes.json`. Ordem: EUNIC, depois por país em ordem alfabética, depois as instituições de Curitiba. Links levantados e verificados em 08/12 (ver notas no JSON: EUNIC só tem site global; APIPR só Instagram; A Fábrika só site em http; site do Consulado de Portugal estava fora do ar).
 
 ### S7: Rodapé
-Política de privacidade (URL da AF, pendente) · contato · redes sociais da AF · "Natal Europeu 2026 · EUNIC Brasil"
+"Natal Europeu 2026 · EUNIC Brasil" · Quem realiza · Política de privacidade (`/privacidade.html`, página própria do evento)
 
 ---
 
@@ -186,17 +185,17 @@ Curitiba não tem horário de verão; o offset `-03:00` é fixo.
 | `nome` | Seu nome | text | sim | 2–80 caracteres, trim |
 | `email` | E-mail | email | sim | formato válido, trim, minúsculas |
 | `whatsapp` | WhatsApp | tel | não | máscara `(41) 99999-9999`; 10–11 dígitos; guarda só os dígitos com DDI `55` |
-| `interesses` | Tem interesse em aprender algum idioma? | checkbox múltiplo | não | Francês · Italiano · Espanhol · Ainda não, só quero curtir o evento |
-| `ja_aluno_af` | Você já estudou na Aliança Francesa? | radio | não | Sou aluno(a) · Já fui aluno(a) · Não |
+| `interesses` | Quer também receber novidades das instituições? | checkbox múltiplo | não | Uma opção por instituição que oferece cursos ou atendimento ao público (Instituto Cervantes, Aliança Francesa, Centro di Cultura Italiana, Consulado da Polônia, Consulado de Portugal), vindas de `instituicoes.json`. Marcar = autorizar o repasse do contato àquela instituição. |
 | `consentimento` | (texto abaixo) | checkbox | **sim** | nunca pré-marcado |
 | `empresa` | — | text oculto | — | **honeypot**: invisível (fora da tela, `tabindex="-1"`, `autocomplete="off"`). Se vier preenchido, é bot. |
 
 **Campos ocultos preenchidos pelo JS:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (da URL, persistidos em `sessionStorage`), `referrer`, `t_preenchimento` (segundos entre abrir a página e enviar), `consentimento_versao`.
 
-**Texto de consentimento (v1, a validar com quem cuida de LGPD na AF):**
-> Autorizo a Aliança Francesa de Curitiba a usar meus dados para me enviar informações sobre o Natal Europeu e sobre cursos e eventos. Posso cancelar quando quiser. [Política de privacidade]
+**Consentimento v2 (LGPD arts. 7º §5º, 8º §4º e 33, VIII): dois aceites separados.**
+1. Checkbox obrigatório (evento): "Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber a programação e um lembrete do Natal Europeu, por e-mail e, se eu informar, por WhatsApp. **Os dados ficam em uma planilha do Google, que pode guardá-los fora do Brasil.** Posso cancelar quando quiser."
+2. Marcar cada instituição (opcional) = consentimento específico para repassar nome e contato a ela. Sem marcação, nenhum repasse.
 
-Se os leads forem compartilhados com os parceiros EUNIC, o texto **precisa** nomear esses parceiros (§14).
+Removido o campo "já estudou" (minimização de dados). Do referrer, só o domínio.
 
 ### 7.3 Comportamento
 1. **Validação no cliente:** HTML5 + JS, mensagens em PT-BR embaixo do campo (`aria-describedby`), validação no `blur` e no envio. O foco vai para o primeiro campo inválido.
@@ -216,10 +215,9 @@ Se os leads forem compartilhados com os parceiros EUNIC, o texto **precisa** nom
 | `nome` | form |
 | `email` | form |
 | `whatsapp` | form (dígitos com 55) |
-| `interesses` | form (separados por `; `) |
-| `ja_aluno_af` | form |
+| `interesses` | form (separados por `; `): **só estas instituições podem receber o contato** |
 | `consentimento` | form (`TRUE`) |
-| `consentimento_versao` | form (`v1`) |
+| `consentimento_versao` | form (`v2`) |
 | `utm_source` … `utm_term` | form (5 colunas) |
 | `referrer` | form |
 | `origem` | fixo `lp-natal-europeu-2026` |
@@ -235,7 +233,7 @@ Se os leads forem compartilhados com os parceiros EUNIC, o texto **precisa** nom
 
 **Implantação:** App da Web · Executar como: **eu** (conta do marketing) · Quem pode acessar: **qualquer pessoa**. Ao alterar o script, use "Gerenciar implantações → Editar → Nova versão" para **manter a mesma URL** `/exec`.
 
-**Acesso à planilha:** só o marketing e o comercial da AF. Retenção dos dados: a definir (§14).
+**Acesso à planilha:** só a equipe que administra a base. Repasse a cada instituição apenas das linhas que a marcaram. Base apagada até 12/03/2027 (política, item 6).
 
 ---
 
@@ -326,10 +324,10 @@ Regras técnicas: só `transform`/`opacity`; `will-change` apenas durante a anim
 ## 11. Stack, hospedagem e deploy
 
 - **Build:** Vite, HTML/CSS/JS vanilla. Saída estática em `dist/`.
-- **Hospedagem:** GitHub Pages do repo `marketing-af/natal-europeu`, servindo a branch `gh-pages`.
-- **Deploy:** na `main`, `npm run deploy` faz o build e envia `dist/` para `gh-pages`. A ideia original era GitHub Actions, mas o token da conta `marketing-af` não tem a permissão `workflow`, necessária para enviar arquivos de Actions. `dev` não publica. Preview local com `npm run dev` / `npm run preview`.
-- **Domínio:** a definir (§14). Sem domínio próprio, a URL fica `https://marketing-af.github.io/natal-europeu/`. O build usa caminhos relativos (`base: './'`), então serve nos dois casos sem mudança.
-- **Variáveis** (em `.env.production.local`, modelo em `.env.example`): `VITE_LEADS_ENDPOINT` (URL `/exec` do Apps Script) e `VITE_POLITICA_URL`, obrigatórias para publicar; `VITE_SITE_URL` (canonical e imagem de compartilhamento); `VITE_GA4_ID` (opcional).
+- **Hospedagem:** Vercel (conta do marketing), conectada ao repo `marketing-af/natal-europeu`. `main` = produção; cada push na `dev` gera um preview (onde o `?now=` funciona).
+- **Páginas:** `index.html` e `privacidade.html` (build multipágina). `vercel.json` fixa o preset Vite e o Content-Type do `.ics`.
+- **Variáveis (Settings → Environment Variables):** `VITE_LEADS_ENDPOINT` (obrigatória: sem ela o build de produção **falha de propósito** e a versão anterior continua no ar). `VITE_SITE_URL` só se o domínio final não for o de produção da Vercel (o canonical usa `VERCEL_PROJECT_PRODUCTION_URL` sozinho). Sem GA4: a política diz que a página não usa medição de terceiros.
+- **Node:** `engines.node = 24.x`. **Testes:** `npm test` (32 testes: validação, dados, Apps Script com substitutos, gerador de HTML).
 
 ---
 
@@ -371,9 +369,9 @@ As fontes divergem entre si. **Valor-base** é o que a LP usa até a confirmaç�
 
 | # | Item | Valor-base | Divergência encontrada | Bloqueia? |
 |---|---|---|---|---|
-| 1 | **Endereço do Espaço A Fabrika** e link do Maps | Rua Fernando Amaro, 154 · Alto da XV | Não está na planilha nem no Canva. Tirado de afabrika.com.br/contato em 08/12. Confirmar. | não |
-| 2 | **URL da política de privacidade da AF** | — | O site da AF só tem a página de política de cookies. O `npm run deploy` recusa publicar sem essa URL. | **sim** |
-| 3 | **Domínio / URL final da LP** | — | Impressos com "QR A CONFIRMAR" dependem dela | **sim** |
+| 1 | Endereço do Espaço A Fabrika | Rua Fernando Amaro, 60 · Alto da XV | É o que AF e Cervantes publicam na programação (07/12). O site antigo do espaço traz 154. | não |
+| 2 | Política de privacidade | `/privacidade.html` | Resolvido: política própria do evento, cobrindo todas as instituições. **Confirmar** administradora, e-mail de contato e data de exclusão em `instituicoes.json` → `privacidade`. Recomendável revisão jurídica. | não |
+| 3 | **Domínio / URL final da LP** | — | Vercel. Impressos com "QR A CONFIRMAR" dependem da URL de produção | **sim** |
 | 4 | Coral Italiano: horário | 13h–13h30 | 13h30 (aba Itália) · 13h (grade do auditório) · "Horário a confirmar" (outra versão do Canva) | não (selo) |
 | 5 | O Pequeno Príncipe: sala | Sala 10 AF | Sala 3 AF (aba França e outra versão do Canva) | não |
 | 6 | Aulas demonstrativas de francês: sala | Sala 3 AF | Sala 10 AF (aba França e outra versão do Canva) | não |
@@ -386,7 +384,7 @@ As fontes divergem entre si. **Valor-base** é o que a LP usa até a confirmaç�
 | 13 | Expositores | lista do Anexo A | "Bolachas" × "Biscoitos" Vovó Elza · Paisa Café e Bistrô só no Canva · Petit Pavé (planilha: indicado pela Espanha) aparece em artesanato com Tisa Kastrup | não |
 | 14 | Nome do local | "Espaço A Fabrika" / "A Fabrika" | "FABRIKA", "A Fábrika" (logo) | não |
 | 15 | ~~Fontes e hex exatos~~ | §8 | Resolvido em 08/12: cores medidas nas artes exportadas; lettering usado como imagem | — |
-| 16 | **Planilha de leads + Apps Script** | — | Precisa ser criada na conta Google do marketing (passo a passo em `apps-script/README.md`). Sem a URL `/exec`, o deploy recusa publicar. | **sim** |
+| 16 | Planilha de leads + Apps Script | URL `/exec` recebida em 08/12, teste de saúde ok | Colar a versão **atual** do `Code.gs` (nova lista de instituições, sem `ja_aluno_af`) e publicar nova versão da implantação | **sim** |
 
 ---
 
@@ -394,10 +392,10 @@ As fontes divergem entre si. **Valor-base** é o que a LP usa até a confirmaç�
 
 | # | Decisão | Opções | Impacto |
 |---|---|---|---|
-| D1 | **Quem é o controlador dos leads?** | (a) Só a AF Curitiba · (b) AF + parceiros EUNIC | Muda o texto de consentimento e quem acessa a planilha. Recomendação: **(a)**, mais simples e sem bloqueio jurídico. |
+| D1 | ~~Controlador dos leads~~ | Decidido em 08/12: todas as instituições; repasse só às marcadas pela pessoa | Base única administrada por uma instituição (provisório: AF), contato único na política |
 | D2 | **O que o form promete?** | (a) programação + lembrete na véspera · (b) "novidades do evento e das aulas" | (a) converte mais, mas exige o disparo na sexta 11/12. Quem envia, e por qual canal (e-mail/WhatsApp)? |
-| D3 | **Domínio** | (a) subdomínio da AF (ex.: `natal.afcuritiba.com.br`) · (b) `marketing-af.github.io/natal-europeu` | (a) exige acesso ao DNS hoje ou amanhã. Bloqueia o QR dos impressos. |
-| D4 | **Analytics** | GA4 · Meta Pixel · nenhum | O Pixel exige banner de cookies. Precisamos dos IDs. |
+| D3 | **Domínio** | (a) domínio próprio apontado para a Vercel · (b) `*.vercel.app` | (a) exige acesso ao DNS hoje ou amanhã. Bloqueia o QR dos impressos. |
+| D4 | ~~Analytics~~ | Decidido: nenhum nesta edição | Ligar algum exige atualizar a política e, para pixel, banner de cookies |
 | D5 | **Retenção dos leads** | ex.: 12 meses sem conversão → excluir | Política de privacidade |
 | D6 | **E-mail automático de confirmação** (Fase 2) | sim / não | O remetente seria a conta do marketing, com cota diária do Apps Script |
 

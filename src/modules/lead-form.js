@@ -13,7 +13,17 @@ const aberturaDaPagina = performance.now();
 
 // --- origem do visitante (UTMs e referrer), guardada pela sessão ---------------
 
-let origemEmMemoria = { referrer: document.referrer || '' };
+// Do referrer guardamos só o domínio (ex.: "instagram.com"), nunca o endereço
+// completo: é o suficiente para saber de onde a visita veio.
+function dominioDeOrigem() {
+  try {
+    return document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+  } catch {
+    return '';
+  }
+}
+
+let origemEmMemoria = { referrer: dominioDeOrigem() };
 
 function capturaOrigem() {
   const query = new URLSearchParams(location.search);
@@ -25,7 +35,7 @@ function capturaOrigem() {
       sessionStorage.setItem(CHAVE_UTMS, JSON.stringify(origemEmMemoria));
     }
     if (sessionStorage.getItem(CHAVE_REFERRER) === null) {
-      sessionStorage.setItem(CHAVE_REFERRER, document.referrer || '');
+      sessionStorage.setItem(CHAVE_REFERRER, origemEmMemoria.referrer);
     }
   } catch {
     // navegação privada pode bloquear o sessionStorage: segue só com a memória
@@ -123,15 +133,6 @@ export function iniciaFormulario(form) {
     e.target.value = mascaraWhatsapp(e.target.value);
   });
 
-  // "Ainda não" e os idiomas não combinam: marcar um desmarca o outro lado
-  form.addEventListener('change', (e) => {
-    if (e.target.name !== 'interesses' || !e.target.checked) return;
-    const ehAindaNao = e.target.value === 'Ainda não';
-    for (const opcao of form.querySelectorAll('[name="interesses"]')) {
-      if ((opcao.value === 'Ainda não') !== ehAindaNao) opcao.checked = false;
-    }
-  });
-
   function marcaEnviando(sim) {
     enviando = sim;
     botao.disabled = sim;
@@ -147,12 +148,11 @@ export function iniciaFormulario(form) {
       email: dados.email.trim().toLowerCase(),
       whatsapp: normalizaWhatsapp(dados.whatsapp) || '',
       interesses: fd.getAll('interesses').join('; '),
-      ja_aluno_af: fd.get('ja_aluno_af') || '',
       consentimento: 'on',
       consentimento_versao: CONSENTIMENTO_VERSAO,
       empresa: fd.get('empresa') || '', // honeypot
       t_preenchimento: String(Math.round((performance.now() - aberturaDaPagina) / 1000)),
-      referrer: (origem.referrer || '').slice(0, 300),
+      referrer: (origem.referrer || '').slice(0, 100),
     });
     for (const k of UTMS) corpo.set(k, origem[k] || '');
     return corpo;
@@ -180,7 +180,6 @@ export function iniciaFormulario(form) {
     sucesso.hidden = false;
     sucesso.querySelector('h3').focus();
     celebra();
-    window.gtag?.('event', 'generate_lead', { event_category: 'formulario' });
   }
 
   form.addEventListener('submit', async (evento) => {

@@ -1,9 +1,10 @@
-// Regras de validação do lead (SPEC §7.2). Módulo puro: usado pelo formulário
-// e pelo simulador local. O apps-script/Code.gs repete as mesmas regras, porque
-// o Apps Script não importa módulos. Mudou aqui, mude lá.
-
-export const INTERESSES = ['Francês', 'Italiano', 'Espanhol', 'Ainda não'];
-export const JA_ALUNO = ['Sou aluno(a)', 'Já fui aluno(a)', 'Não'];
+// Regras de validação do lead (SPEC §7.2). Módulo puro: usado pelo formulário,
+// pelo simulador local e pelos testes. O apps-script/Code.gs repete as mesmas
+// regras, porque o Apps Script não importa módulos. Mudou aqui, mude lá
+// (o `npm test` acusa se as duas cópias divergirem).
+//
+// As instituições aceitas no campo `interesses` não ficam aqui: vêm de
+// src/data/instituicoes.json.
 
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

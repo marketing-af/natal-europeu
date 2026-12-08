@@ -16,7 +16,7 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
   - `user.name = marketing-af`
   - `user.email = 288129268+marketing-af@users.noreply.github.com`
 - Repositório: [marketing-af/natal-europeu](https://github.com/marketing-af/natal-europeu) (público, por causa do GitHub Pages gratuito).
-- O token da `marketing-af` no `gh` **não tem a permissão `workflow`**, então não dá para enviar arquivos em `.github/workflows/`. Por isso o deploy é feito por script (ver abaixo), sem GitHub Actions.
+- Publicação: **Vercel** da conta do marketing, conectada ao repositório (sem GitHub Actions).
 - Remote: `https://marketing-af@github.com/marketing-af/natal-europeu.git`
 - **Credencial:** o helper padrão do `gh` só entrega o token da conta ativa global, então o push falha. Este repo tem um helper **local** que busca o token da `marketing-af` no keyring do `gh`. Num clone novo, configure assim:
   ```bash
@@ -31,9 +31,8 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
 | `main` | Produção: o que está publicado | Só recebe merge de `dev`. Sem commit nem push direto. |
 | `dev` | Integração: trabalho do dia a dia | Branch padrão de trabalho. |
 | `feat/*`, `fix/*` | Opcional, para mudanças maiores | Saem de `dev` e voltam para `dev`. |
-| `gh-pages` | Só o resultado do build, servido pelo GitHub Pages | Nunca editar à mão. Quem escreve nela é o `npm run deploy`. |
 
-- Deploy = merge `dev` → `main` e, na `main`, `npm run deploy`. O script faz o build e envia `dist/` para `gh-pages`. Ele recusa publicar fora da `main`, com mudanças pendentes ou sem as variáveis obrigatórias.
+- Deploy = merge `dev` → `main`: a Vercel publica sozinha. Cada push na `dev` gera um preview para conferir antes. Sem `VITE_LEADS_ENDPOINT`, o build de produção falha e a versão anterior continua no ar.
 - Antes do merge em `main`, rodar o checklist da §7.
 
 ### Commits
@@ -103,7 +102,9 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
     assets/                 # imagens exportadas do Canva
   public/                   # favicon, og-image, .ics da agenda, robots.txt
   apps-script/              # backend do formulário (cópia versionada) + passo a passo
-  scripts/deploy.sh         # publicação no GitHub Pages
+  build/html.js             # gera no build os trechos que vêm de instituicoes.json
+  privacidade.html          # política de privacidade
+  tests/                    # npm test
   ```
 - **Estado do evento:** o `countdown.js` grava `data-estado` no `<html>`. Conteúdo que só vale em um momento leva `data-so-estado="antes"` (ou `durante`, `depois`, ou mais de um) no HTML, e o CSS cuida de mostrar e esconder. Nada de `if` de estado espalhado pelo JS.
 - **Regras do formulário em dois lugares:** `validacao-lead.js` (página e simulador) e `apps-script/Code.gs` (planilha). Mudou um, mude o outro e publique nova versão do script.
@@ -115,7 +116,8 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
   - Canvas (neve) pausa fora da viewport e com a aba oculta (`visibilitychange`).
 - **Acessibilidade (obrigatória, não é "nice to have"):** HTML semântico, `label` em todo campo, erros ligados por `aria-describedby`, foco visível, navegação completa por teclado, contraste AA, `alt` descritivo (logos: nome da instituição).
 - **Imagens:** AVIF/WebP com fallback, `width`/`height` sempre definidos, `loading="lazy"` fora do hero, hero com `fetchpriority="high"`.
-- **Config:** `VITE_LEADS_ENDPOINT`, `VITE_POLITICA_URL` e `VITE_SITE_URL` vêm de `.env.production.local` (fora do git; modelo em `.env.example`). Sem endpoint, dev e preview usam o simulador do `vite.config.js`, que não grava nada.
+- **Instituições:** `src/data/instituicoes.json` é a fonte única (cartões, campo de interesse, política). **Nenhuma instituição ganha destaque sobre as outras.** Mudou a lista de interesse, mude `INTERESSES` no `Code.gs` (o `npm test` acusa).
+- **Config:** `VITE_LEADS_ENDPOINT` vem do painel da Vercel ou de `.env.local` (fora do git; modelo em `.env.example`). Sem ela, dev e preview local usam o simulador, que não grava nada.
 
 ---
 
@@ -141,6 +143,7 @@ Regras de trabalho para quem mexer neste repositório (pessoas e agentes). O que
 
 ## 7. Checklist antes de publicar (merge em `main`)
 
+- [ ] `npm test` passando
 - [ ] Critérios de aceite da SPEC (§12) passando
 - [ ] Os 3 estados do countdown conferidos com `?now=` (antes, durante, depois)
 - [ ] Envio real do formulário **no ambiente publicado** gravou na planilha (e a linha de teste foi apagada)

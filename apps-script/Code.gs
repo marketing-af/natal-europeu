@@ -4,22 +4,33 @@
  * Este script fica VINCULADO à planilha "Leads — Natal Europeu 2026"
  * (na planilha: Extensões → Apps Script). Passo a passo em apps-script/README.md.
  *
- * As regras de validação repetem as de src/modules/validacao-lead.js.
- * Mudou lá, mude aqui (e publique uma nova versão da implantação).
+ * As regras de validação repetem as de src/modules/validacao-lead.js, e a lista
+ * INTERESSES repete a de src/data/instituicoes.json. Mudou lá, mude aqui (e
+ * publique uma nova versão da implantação). O `npm test` do projeto acusa se as
+ * cópias divergirem.
  */
 
 const ABA = 'leads';
 const ORIGEM = 'lp-natal-europeu-2026';
 const FUSO = 'America/Sao_Paulo';
 const COLUNAS = [
-  'recebido_em', 'nome', 'email', 'whatsapp', 'interesses', 'ja_aluno_af',
+  'recebido_em', 'nome', 'email', 'whatsapp', 'interesses',
   'consentimento', 'consentimento_versao',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
   'referrer', 'origem', 'duplicado',
 ];
 const COLUNA_EMAIL = COLUNAS.indexOf('email') + 1;
-const INTERESSES = ['Francês', 'Italiano', 'Espanhol', 'Ainda não'];
-const JA_ALUNO = ['Sou aluno(a)', 'Já fui aluno(a)', 'Não'];
+// Instituições que a pessoa pode marcar no formulário (mesma lista e mesma ordem
+// de src/data/instituicoes.json). Marcar uma instituição é o que autoriza o
+// repasse do contato a ela: o contato de uma linha só pode ser repassado às
+// instituições que aparecem na coluna `interesses` daquela linha.
+const INTERESSES = [
+  'Instituto Cervantes',
+  'Aliança Francesa',
+  'Centro di Cultura Italiana',
+  'Consulado da Polônia',
+  'Consulado de Portugal',
+];
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Rode UMA vez, pelo editor, para criar a aba "leads" com o cabeçalho. */
@@ -68,7 +79,6 @@ function doPost(e) {
           email,
           whatsapp ? "'" + whatsapp : '', // apóstrofo: guarda como texto, sem virar número
           filtra_(String(p.interesses || '').split(';'), INTERESSES).join('; '),
-          JA_ALUNO.indexOf(p.ja_aluno_af) >= 0 ? p.ja_aluno_af : '',
           true,
           corta_(p.consentimento_versao, 10),
           corta_(p.utm_source, 200),
@@ -76,7 +86,7 @@ function doPost(e) {
           corta_(p.utm_campaign, 200),
           corta_(p.utm_content, 200),
           corta_(p.utm_term, 200),
-          corta_(p.referrer, 300),
+          corta_(p.referrer, 100),
           ORIGEM,
           duplicado,
         ].map(semFormula_),

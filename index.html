@@ -44,7 +44,7 @@
           "name": "Espaço A Fabrika",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Rua Fernando Amaro, 154",
+            "streetAddress": "Rua Fernando Amaro, 60",
             "addressLocality": "Curitiba",
             "addressRegion": "PR",
             "addressCountry": "BR"
@@ -53,7 +53,6 @@
         "organizer": { "@type": "Organization", "name": "EUNIC Brasil" }
       }
     </script>
-    <!-- %GA4% -->
     <script>
       document.documentElement.classList.add('js');
     </script>
@@ -103,9 +102,9 @@
       <nav class="topo__nav" aria-label="Seções da página">
         <a href="#programacao">Programação</a>
         <a href="#local">Local</a>
+        <a href="#parceiros">Quem realiza</a>
       </nav>
       <a class="botao botao--ouro botao--p" href="#inscricao" data-so-estado="antes durante">Quero receber</a>
-      <a class="botao botao--ouro botao--p" href="#inscricao" data-so-estado="depois">Receber novidades</a>
     </header>
 
     <main id="conteudo">
@@ -193,7 +192,7 @@
           <div class="hero__acoes">
             <a class="botao botao--ouro botao--brilho" href="#inscricao" data-so-estado="antes">Quero receber a programação</a>
             <a class="botao botao--ouro botao--brilho" href="#local" data-so-estado="durante">Como chegar</a>
-            <a class="botao botao--ouro" href="#inscricao" data-so-estado="depois">Quero receber novidades</a>
+            <a class="botao botao--ouro" href="#parceiros" data-so-estado="depois">Conhecer as instituições</a>
             <a class="botao botao--contorno" href="#programacao" data-so-estado="antes durante">Ver programação</a>
           </div>
         </div>
@@ -244,12 +243,17 @@
           <div class="inscricao__texto" data-reveal>
             <h2 id="t-inscricao">
               <span data-so-estado="antes durante">Não perca nada do Natal Europeu</span>
-              <span data-so-estado="depois">Quer saber do próximo evento e das turmas de 2027?</span>
+              <span data-so-estado="depois">O Natal Europeu 2026 já aconteceu</span>
             </h2>
-            <p data-so-estado="antes durante">
+            <p data-so-estado="antes">
               Deixe seu contato e receba a programação completa e um lembrete na véspera.
             </p>
-            <p data-so-estado="depois">Deixe seu contato e a Aliança Francesa avisa você das novidades.</p>
+            <p data-so-estado="durante">Deixe seu contato e receba a programação completa no seu e-mail.</p>
+            <p data-so-estado="depois">
+              O cadastro desta edição está encerrado. Para saber de cursos e dos próximos eventos, acompanhe
+              as instituições que realizaram o Natal Europeu.
+            </p>
+            <p data-so-estado="depois"><a class="botao botao--ouro" href="#parceiros">Conhecer as instituições</a></p>
             <ul class="inscricao__fatos" data-so-estado="antes durante">
               <li><svg aria-hidden="true"><use href="#i-estrela" /></svg>Sábado, 12 de dezembro, das 11h às 18h</li>
               <li><svg aria-hidden="true"><use href="#i-estrela" /></svg>Espaço A Fabrika, no Alto da XV</li>
@@ -257,7 +261,7 @@
             </ul>
           </div>
 
-          <div class="cartao-form" data-reveal>
+          <div class="cartao-form" data-reveal data-so-estado="antes durante">
             <form class="form" data-form-lead novalidate>
               <div class="campo">
                 <label for="f-nome">Seu nome</label>
@@ -278,31 +282,25 @@
               </div>
 
               <fieldset class="campo">
-                <legend>Tem interesse em aprender algum idioma? <span class="campo__opcional">opcional</span></legend>
+                <legend>Quer também receber novidades das instituições? <span class="campo__opcional">opcional</span></legend>
                 <div class="opcoes">
-                  <label class="opcao"><input type="checkbox" name="interesses" value="Francês" /><span>Francês</span></label>
-                  <label class="opcao"><input type="checkbox" name="interesses" value="Italiano" /><span>Italiano</span></label>
-                  <label class="opcao"><input type="checkbox" name="interesses" value="Espanhol" /><span>Espanhol</span></label>
-                  <label class="opcao"><input type="checkbox" name="interesses" value="Ainda não" /><span>Ainda não, só quero curtir o evento</span></label>
+                  <!-- %INTERESSES% -->
                 </div>
-              </fieldset>
-
-              <fieldset class="campo">
-                <legend>Você já estudou na Aliança Francesa? <span class="campo__opcional">opcional</span></legend>
-                <div class="opcoes">
-                  <label class="opcao"><input type="radio" name="ja_aluno_af" value="Sou aluno(a)" /><span>Sou aluno(a)</span></label>
-                  <label class="opcao"><input type="radio" name="ja_aluno_af" value="Já fui aluno(a)" /><span>Já fui aluno(a)</span></label>
-                  <label class="opcao"><input type="radio" name="ja_aluno_af" value="Não" /><span>Não</span></label>
-                </div>
+                <p class="campo__ajuda">
+                  Ao marcar uma instituição, você autoriza o repasse do seu nome e contato a ela, para que
+                  envie informações sobre seus cursos e eventos.
+                </p>
               </fieldset>
 
               <div class="campo campo--consentimento">
                 <label class="consentimento" for="f-consentimento">
                   <input id="f-consentimento" name="consentimento" type="checkbox" required aria-describedby="erro-consentimento" />
                   <span>
-                    Autorizo a Aliança Francesa de Curitiba a usar meus dados para me enviar informações sobre
-                    o Natal Europeu e sobre cursos e eventos. Posso cancelar quando quiser.
-                    <a href="%POLITICA_URL%" target="_blank" rel="noopener">Política de privacidade</a>
+                    Tenho 18 anos ou mais e autorizo o uso dos meus dados para receber a programação e um
+                    lembrete do Natal Europeu, por e-mail e, se eu informar, por WhatsApp.
+                    <strong>Os dados ficam em uma planilha do Google, que pode guardá-los fora do Brasil.</strong>
+                    Posso cancelar quando quiser.
+                    <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>
                   </span>
                 </label>
                 <p class="campo__erro" id="erro-consentimento" aria-live="polite"></p>
@@ -320,7 +318,7 @@
                 <span class="botao__girador" aria-hidden="true"></span>
                 <span data-rotulo>Quero receber</span>
               </button>
-              <p class="form__nota" data-so-estado="antes durante">A entrada é gratuita e não precisa de inscrição.</p>
+              <p class="form__nota">O cadastro é opcional: a entrada é gratuita e não precisa de inscrição.</p>
               <noscript><p class="form__aviso">Para se cadastrar, ative o JavaScript do navegador.</p></noscript>
             </form>
 
@@ -334,7 +332,7 @@
               <details class="agenda" data-so-estado="antes">
                 <summary class="botao botao--vinho"><svg aria-hidden="true"><use href="#i-agenda" /></svg>Adicionar à agenda</summary>
                 <div class="agenda__opcoes">
-                  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Natal+Europeu+2026&dates=20261212T140000Z%2F20261212T210000Z&ctz=America%2FSao_Paulo&location=Espa%C3%A7o+A+Fabrika%2C+Rua+Fernando+Amaro%2C+154%2C+Alto+da+XV%2C+Curitiba+-+PR&details=Feirinha+gastron%C3%B4mica+e+criativa%2C+teatro%2C+corais%2C+m%C3%BAsica%2C+aulas+experimentais+de+idiomas+e+ateli%C3%AAs+para+crian%C3%A7as+e+adultos.+Entrada+gratuita." target="_blank" rel="noopener">Google Agenda</a>
+                  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Natal+Europeu+2026&dates=20261212T140000Z%2F20261212T210000Z&ctz=America%2FSao_Paulo&location=Espa%C3%A7o+A+Fabrika%2C+Rua+Fernando+Amaro%2C+60%2C+Alto+da+XV%2C+Curitiba+-+PR&details=Feirinha+gastron%C3%B4mica+e+criativa%2C+teatro%2C+corais%2C+m%C3%BAsica%2C+aulas+experimentais+de+idiomas+e+ateli%C3%AAs+para+crian%C3%A7as+e+adultos.+Entrada+gratuita." target="_blank" rel="noopener">Google Agenda</a>
                   <a href="natal-europeu-2026.ics">Apple ou Outlook</a>
                 </div>
               </details>
@@ -408,20 +406,20 @@
             <h2 id="t-local">Onde acontece</h2>
             <p class="local__endereco">
               <strong>Espaço A Fabrika</strong>
-              Rua Fernando Amaro, 154 · Alto da XV · Curitiba
+              Rua Fernando Amaro, 60 · Alto da XV · Curitiba
             </p>
             <p>
               A Fabrika reúne a Aliança Francesa, o Centro di Cultura Italiana e o Instituto Cervantes. As
               atividades se espalham pelo teatro, pela feira e pelas salas das três instituições.
             </p>
             <div class="local__acoes">
-              <a class="botao botao--ouro" href="https://www.google.com/maps/search/?api=1&query=A+Fabrika%2C+Rua+Fernando+Amaro%2C+154%2C+Curitiba" target="_blank" rel="noopener">
+              <a class="botao botao--ouro" href="https://www.google.com/maps/search/?api=1&query=A+Fabrika%2C+Rua+Fernando+Amaro%2C+60%2C+Curitiba" target="_blank" rel="noopener">
                 <svg aria-hidden="true"><use href="#i-pin" /></svg>Como chegar
               </a>
               <details class="agenda" data-so-estado="antes">
                 <summary class="botao botao--contorno"><svg aria-hidden="true"><use href="#i-agenda" /></svg>Adicionar à agenda</summary>
                 <div class="agenda__opcoes">
-                  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Natal+Europeu+2026&dates=20261212T140000Z%2F20261212T210000Z&ctz=America%2FSao_Paulo&location=Espa%C3%A7o+A+Fabrika%2C+Rua+Fernando+Amaro%2C+154%2C+Alto+da+XV%2C+Curitiba+-+PR&details=Feirinha+gastron%C3%B4mica+e+criativa%2C+teatro%2C+corais%2C+m%C3%BAsica%2C+aulas+experimentais+de+idiomas+e+ateli%C3%AAs+para+crian%C3%A7as+e+adultos.+Entrada+gratuita." target="_blank" rel="noopener">Google Agenda</a>
+                  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Natal+Europeu+2026&dates=20261212T140000Z%2F20261212T210000Z&ctz=America%2FSao_Paulo&location=Espa%C3%A7o+A+Fabrika%2C+Rua+Fernando+Amaro%2C+60%2C+Alto+da+XV%2C+Curitiba+-+PR&details=Feirinha+gastron%C3%B4mica+e+criativa%2C+teatro%2C+corais%2C+m%C3%BAsica%2C+aulas+experimentais+de+idiomas+e+ateli%C3%AAs+para+crian%C3%A7as+e+adultos.+Entrada+gratuita." target="_blank" rel="noopener">Google Agenda</a>
                   <a href="natal-europeu-2026.ics">Apple ou Outlook</a>
                 </div>
               </details>
@@ -441,22 +439,18 @@
         </div>
       </section>
 
-      <!-- S6: REALIZAÇÃO E PARCEIROS -->
+      <!-- S6: QUEM REALIZA -->
       <section class="secao parceiros" id="parceiros" aria-labelledby="t-parceiros">
         <div class="largura">
-          <h2 id="t-parceiros" data-reveal>Realização e parceiros</h2>
+          <header class="cabecalho" data-reveal>
+            <h2 id="t-parceiros">Quem realiza</h2>
+            <p>
+              O Natal Europeu é uma realização da EUNIC, a rede de institutos culturais e representações de
+              países da União Europeia, com instituições parceiras de Curitiba. Conheça cada uma.
+            </p>
+          </header>
           <ul class="parceiros__lista" data-reveal>
-            <li><img src="/src/assets/logos/eunic-brasil.webp" alt="EUNIC Brasil" width="300" height="99" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/alliance-francaise-curitiba.webp" alt="Alliance Française Curitiba" width="245" height="85" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/consulado-italia-curitiba.webp" alt="Consulado-Geral da Itália em Curitiba" width="193" height="143" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/centro-di-cultura-italiana.webp" alt="Centro di Cultura Italiana Paraná · Santa Catarina" width="220" height="127" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/consulado-portugal-curitiba.webp" alt="Consulado de Portugal em Curitiba" width="278" height="74" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/consulado-polonia-curitiba.webp" alt="Consulado-Geral da República da Polônia em Curitiba" width="209" height="151" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/instituto-cervantes.webp" alt="Instituto Cervantes" width="142" height="157" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/ufpr.webp" alt="UFPR · Universidade Federal do Paraná" width="202" height="137" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/apipr.webp" alt="APIPR · Associação de Professores de Italiano do Paraná" width="188" height="125" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/a-fabrika.webp" alt="A Fábrika" width="196" height="97" loading="lazy" /></li>
-            <li><img src="/src/assets/logos/cci-franca-brasil.webp" alt="CCI França Brasil · Câmara de Comércio França-Brasil" width="270" height="62" loading="lazy" /></li>
+            <!-- %INSTITUICOES% -->
           </ul>
         </div>
       </section>
@@ -467,9 +461,8 @@
       <div class="largura rodape__grade">
         <p class="rodape__marca">Natal Europeu 2026 · EUNIC Brasil</p>
         <ul class="rodape__links">
-          <li><a href="%POLITICA_URL%" target="_blank" rel="noopener">Política de privacidade</a></li>
-          <li><a href="https://afcuritiba.com.br/" target="_blank" rel="noopener">Aliança Francesa de Curitiba</a></li>
-          <li><a href="https://www.instagram.com/af_curitiba/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#parceiros">Quem realiza</a></li>
+          <li><a href="privacidade.html">Política de privacidade</a></li>
         </ul>
       </div>
     </footer>

@@ -35,19 +35,14 @@ Para testar, abra essa URL no navegador. Deve aparecer `{"ok":true,"servico":"lp
 
 ## 5. Ligar a página à planilha
 
-Na pasta do projeto, crie o arquivo `.env.production.local` com este conteúdo:
+Na Vercel: **Settings → Environment Variables**, crie `VITE_LEADS_ENDPOINT` com a URL `/exec` (marque Production e Preview) e faça um novo deploy.
 
-```
-VITE_LEADS_ENDPOINT=https://script.google.com/macros/s/SEU_CODIGO/exec
-VITE_POLITICA_URL=https://endereço-da-política-de-privacidade
-VITE_SITE_URL=https://marketing-af.github.io/natal-europeu/
-```
-
-Esse arquivo fica só no seu computador (o git ignora). Para testar com a planilha de verdade antes de publicar, copie o mesmo conteúdo para `.env.local` e rode `npm run dev`.
+No seu computador, para testar com a planilha de verdade, ponha a mesma linha em `.env.local` (o git ignora) e rode `npm run dev`.
 
 ## Cuidados
 
-- **Acesso:** compartilhe a planilha só com quem precisa (marketing e comercial). Nunca use "qualquer pessoa com o link".
+- **Repasse:** cada instituição só pode receber as linhas em que ela aparece na coluna `interesses`.
+- **Acesso:** compartilhe a planilha só com quem administra a base. Nunca use "qualquer pessoa com o link".
 - **Testes:** use e-mails como `teste+algo@…` e apague as linhas de teste antes de passar a planilha adiante.
 - **Mudou o script?** Use **Implantar → Gerenciar implantações → Editar (lápis) → Versão: Nova versão → Implantar**. Assim a URL `/exec` continua a mesma. Se você criar uma "Nova implantação", a URL muda e a página para de gravar.
 - **Colunas:** não renomeie nem reordene as colunas da aba `leads`. Pode acrescentar colunas à direita (por exemplo, "contato feito").

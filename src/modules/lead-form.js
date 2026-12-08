@@ -150,7 +150,7 @@ export function iniciaFormulario(form) {
       interesses: fd.getAll('interesses').join('; '),
       consentimento: 'on',
       consentimento_versao: CONSENTIMENTO_VERSAO,
-      empresa: fd.get('empresa') || '', // honeypot
+      empresa: fd.get('xq7_campo') || '', // honeypot (o servidor espera o parâmetro `empresa`)
       t_preenchimento: String(Math.round((performance.now() - aberturaDaPagina) / 1000)),
       referrer: (origem.referrer || '').slice(0, 100),
     });

@@ -1,0 +1,60 @@
+/* S6 Realização e parceiros + S7 Rodapé */
+
+.parceiros {
+  background: var(--creme-300); /* mesmo creme do fundo dos logos exportados do Canva */
+  color: var(--tinta);
+  padding-block: clamp(44px, 7vw, 72px);
+  text-align: center;
+}
+
+.parceiros h2 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  color: var(--vinho-700);
+}
+
+.parceiros__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 3.5vw, 36px) clamp(22px, 4.5vw, 52px);
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.parceiros__lista img {
+  width: auto;
+  height: auto;
+  max-width: min(38vw, 168px);
+  max-height: 78px;
+}
+
+.rodape {
+  padding-block: 28px calc(28px + env(safe-area-inset-bottom));
+  background: var(--vinho-950);
+  font-size: 0.84rem;
+}
+
+.rodape__grade {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.rodape__marca {
+  font: 600 1.15rem/1.2 var(--fonte-serif);
+  color: var(--ouro-300);
+}
+
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.rodape__links a {
+  display: inline-block;
+  padding-block: 6px;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,62 @@
+// Regras de validação do lead (SPEC §7.2). Módulo puro: usado pelo formulário
+// e pelo simulador local. O apps-script/Code.gs repete as mesmas regras, porque
+// o Apps Script não importa módulos. Mudou aqui, mude lá.
+
+export const INTERESSES = ['Francês', 'Italiano', 'Espanhol', 'Ainda não'];
+export const JA_ALUNO = ['Sou aluno(a)', 'Já fui aluno(a)', 'Não'];
+
+const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function soDigitos(valor) {
+  return String(valor ?? '').replace(/\D/g, '');
+}
+
+/** Normaliza o WhatsApp para dígitos com DDI 55. Devolve '' se vazio, null se inválido. */
+export function normalizaWhatsapp(valor) {
+  let d = soDigitos(valor);
+  if (!d) return '';
+  if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+  if (d.length < 10 || d.length > 11) return null;
+  return '55' + d;
+}
+
+/** Uma regra por campo. Cada uma devolve a mensagem de erro ou ''. */
+export const REGRAS = {
+  nome(d) {
+    const nome = String(d.nome ?? '').trim();
+    if (nome.length < 2) return 'Conte pra gente o seu nome.';
+    if (nome.length > 80) return 'O nome pode ter até 80 caracteres.';
+    return '';
+  },
+  email(d) {
+    const email = String(d.email ?? '').trim();
+    if (!email) return 'Informe seu e-mail.';
+    if (email.length > 120 || !RE_EMAIL.test(email)) return 'Confira o e-mail: parece incompleto.';
+    return '';
+  },
+  whatsapp(d) {
+    return normalizaWhatsapp(d.whatsapp) === null
+      ? 'Informe o WhatsApp com DDD, como (41) 99999-9999.'
+      : '';
+  },
+  consentimento(d) {
+    return d.consentimento ? '' : 'Precisamos da sua autorização para entrar em contato.';
+  },
+};
+
+/** Todos os erros do lead: { campo: mensagem }. Objeto vazio = válido. */
+export function errosDoLead(dados) {
+  const erros = {};
+  for (const campo of Object.keys(REGRAS)) {
+    const erro = REGRAS[campo](dados);
+    if (erro) erros[campo] = erro;
+  }
+  return erros;
+}
+
+/** Primeiro erro no formato da resposta do servidor, ou null. */
+export function validaLead(dados) {
+  const erros = errosDoLead(dados);
+  const campo = Object.keys(erros)[0];
+  return campo ? { campo, erro: erros[campo] } : null;
+}

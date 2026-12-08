@@ -20,3 +20,6 @@ exports/
 .vscode/
 .idea/
 *.log
+
+# capturas e snapshots de teste
+.playwright-mcp/

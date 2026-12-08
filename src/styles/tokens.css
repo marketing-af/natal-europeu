@@ -1,0 +1,47 @@
+/* Tokens de design. Cores extraídas do Canva "Natal Europeu 2026 | Materiais". */
+:root {
+  /* vinho */
+  --vinho-950: #2a0204;
+  --vinho-900: #3b0306;
+  --vinho-800: #4b0709;
+  --vinho-700: #7a0d0e;
+  --vinho-600: #8e1a1c;
+
+  /* ouro: só sobre fundo escuro. Sobre creme, apenas como ornamento. */
+  --ouro-600: #8a6420; /* versão escura, legível sobre creme */
+  --ouro-500: #d09e42;
+  --ouro-300: #dcb277;
+  --ouro-200: #ebcf9f;
+
+  /* creme */
+  --creme-100: #fff7e9;
+  --creme-200: #f4e3c5;
+  --creme-300: #eaded3; /* fundo do cartão de parceiros no Canva */
+
+  /* verde do selo */
+  --abeto-800: #2a3015;
+  --abeto-700: #36401d;
+
+  /* texto sobre creme */
+  --tinta: #2a1a14;
+  --tinta-suave: #5c4a42;
+  --erro: #a3211a;
+
+  /* países (marcadores discretos na programação) */
+  --franca: #24408e;
+  --italia: #1b7a3e;
+  --espanha: #c8102e;
+
+  /* tipografia */
+  --fonte-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --fonte-sans: 'Montserrat Variable', Montserrat, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* medidas */
+  --largura: 1120px;
+  --margem: clamp(16px, 5vw, 40px);
+  --raio: 14px;
+  --raio-g: 22px;
+  --topo: 60px;
+
+  --suave: cubic-bezier(0.22, 0.8, 0.3, 1);
+}

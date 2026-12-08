@@ -1,0 +1,70 @@
+/* S5 Onde acontece */
+
+.local {
+  background:
+    radial-gradient(70% 60% at 10% 0%, rgba(122, 13, 14, 0.45), transparent 70%), var(--vinho-900);
+}
+
+.local .local__endereco {
+  display: grid;
+  gap: 2px;
+  font: 500 clamp(1.25rem, 3.4vw, 1.6rem) / 1.3 var(--fonte-serif);
+  color: var(--creme-100);
+}
+
+.local__endereco strong {
+  font-weight: 600;
+  color: var(--ouro-300);
+}
+
+.local__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.local .agenda__opcoes {
+  justify-content: flex-start;
+  color: var(--ouro-300);
+}
+
+.espacos {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 620px) {
+  .espacos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .espacos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.espacos li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 16px 18px;
+  border: 1px solid rgba(220, 178, 119, 0.25);
+  border-radius: var(--raio);
+  background: rgba(255, 247, 233, 0.04);
+}
+
+.espacos strong {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--creme-100);
+}
+
+.espacos span {
+  font-size: 0.86rem;
+  opacity: 0.85;
+}

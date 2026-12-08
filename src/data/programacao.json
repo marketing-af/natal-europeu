@@ -1,0 +1,244 @@
+{
+  "atividades": [
+    {
+      "id": "pequeno-principe",
+      "titulo": "O Pequeno Príncipe: de conto de Natal a clássico atemporal",
+      "categoria": "palestras",
+      "pais": "franca",
+      "inicio": "2026-12-12T11:00:00-03:00",
+      "fim": "2026-12-12T12:00:00-03:00",
+      "local": "Sala 10 Aliança Francesa",
+      "publico": "Livre para todos os públicos",
+      "com": "Mariana Teixeira Fantini",
+      "descricao": "O Pequeno Príncipe foi encomendado originalmente como um conto de Natal, e sua primeira publicação saiu nos Estados Unidos, não na França. Conheça a história por trás do clássico e as homenagens de 2026 pelos 80 anos de publicação no país de Saint-Exupéry."
+    },
+    {
+      "id": "girotondo-di-natale",
+      "titulo": "Girotondo di Natale",
+      "tituloLang": "it",
+      "categoria": "palestras",
+      "pais": "italia",
+      "inicio": "2026-12-12T11:00:00-03:00",
+      "fim": "2026-12-12T11:40:00-03:00",
+      "local": "Sala 5 Centro di Cultura Italiana",
+      "publico": "Famílias e crianças",
+      "com": "Prof.ª Dra. Luciana Lanhi Balthazar e Matheus Ferreira",
+      "descricao": "Aula em língua italiana sobre as tradições de Natal pelo mundo. Vamos ouvir a canção Auguri di buon Natale em várias línguas, conversar sobre as emoções dessa época e comparar as tradições do Brasil e da Itália."
+    },
+    {
+      "id": "frances-manha",
+      "titulo": "Aula demonstrativa de francês",
+      "categoria": "idiomas",
+      "pais": "franca",
+      "inicio": "2026-12-12T11:30:00-03:00",
+      "fim": "2026-12-12T12:30:00-03:00",
+      "local": "Sala 3 Aliança Francesa",
+      "publico": "A partir de 15 anos",
+      "com": "Lúcia Moutinho"
+    },
+    {
+      "id": "espanhol-manha",
+      "titulo": "Aula demonstrativa de espanhol",
+      "categoria": "idiomas",
+      "pais": "espanha",
+      "inicio": "2026-12-12T11:30:00-03:00",
+      "fim": "2026-12-12T12:30:00-03:00",
+      "local": "Sala 5 Instituto Cervantes",
+      "publico": "A partir de 15 anos"
+    },
+    {
+      "id": "cartoes-natalinos",
+      "titulo": "Criação de cartões natalinos",
+      "categoria": "ateliers",
+      "pais": "franca",
+      "inicio": "2026-12-12T11:30:00-03:00",
+      "fim": "2026-12-12T13:30:00-03:00",
+      "local": "Biblioteca Aliança Francesa",
+      "publico": "Famílias, a partir de 7 anos",
+      "vagas": "6 a 8 crianças",
+      "com": "Lucie Le Goff",
+      "descricao": "Oficina de cartões e envelopes de Natal: dobrar, recortar, colar, desenhar e colorir. Para se divertir em família e aprender vocabulário novo em francês."
+    },
+    {
+      "id": "grupo-de-sopros",
+      "titulo": "Grupo de Sopros Bosque Mananciais",
+      "categoria": "cultura",
+      "pais": "espanha",
+      "inicio": "2026-12-12T11:30:00-03:00",
+      "fim": "2026-12-12T12:00:00-03:00",
+      "local": "Teatro Fabrika",
+      "publico": "Famílias"
+    },
+    {
+      "id": "dj",
+      "titulo": "DJ Selecta Manzana",
+      "categoria": "cultura",
+      "pais": "todos",
+      "inicio": "2026-12-12T12:00:00-03:00",
+      "fim": "2026-12-12T17:00:00-03:00",
+      "local": "Feira"
+    },
+    {
+      "id": "coral-italiano",
+      "titulo": "Coral Italiano de Santa Felicidade",
+      "categoria": "cultura",
+      "pais": "italia",
+      "inicio": "2026-12-12T13:00:00-03:00",
+      "fim": "2026-12-12T13:30:00-03:00",
+      "local": "Teatro Fabrika",
+      "publico": "Famílias",
+      "descricao": "Canções natalinas.",
+      "aConfirmar": ["inicio"]
+    },
+    {
+      "id": "franceses-no-brasil",
+      "titulo": "História dos franceses no Brasil",
+      "categoria": "palestras",
+      "pais": "franca",
+      "inicio": "2026-12-12T13:30:00-03:00",
+      "fim": "2026-12-12T14:30:00-03:00",
+      "local": "Sala 10 Aliança Francesa",
+      "com": "Alain Tissier"
+    },
+    {
+      "id": "san-gregorio-armeno",
+      "titulo": "San Gregorio Armeno: a arte do presépio em Nápoles",
+      "categoria": "palestras",
+      "pais": "italia",
+      "inicio": "2026-12-12T14:00:00-03:00",
+      "fim": "2026-12-12T14:40:00-03:00",
+      "local": "Sala 5 Centro di Cultura Italiana",
+      "publico": "Adultos",
+      "com": "Marili Bertolino"
+    },
+    {
+      "id": "enfeites-natalinos",
+      "titulo": "Montagem de enfeites natalinos",
+      "categoria": "ateliers",
+      "pais": "italia",
+      "inicio": "2026-12-12T14:00:00-03:00",
+      "fim": "2026-12-12T15:30:00-03:00",
+      "local": "Sala 4 Centro di Cultura Italiana",
+      "publico": "Crianças de 7 a 9 anos",
+      "com": "Michelle Evelise Reese",
+      "descricao": "Oficina infantil para montar enfeites de Natal, colando e colorindo."
+    },
+    {
+      "id": "teatro-af",
+      "titulo": "Noël en famille… ou pas !",
+      "tituloLang": "fr",
+      "subtitulo": "Espetáculo teatral",
+      "categoria": "cultura",
+      "pais": "franca",
+      "inicio": "2026-12-12T14:00:00-03:00",
+      "fim": "2026-12-12T15:00:00-03:00",
+      "local": "Teatro Fabrika"
+    },
+    {
+      "id": "festas-italianas",
+      "titulo": "Festas de fim de ano italianas: do Natal à Epifania",
+      "categoria": "palestras",
+      "pais": "italia",
+      "inicio": "2026-12-12T14:50:00-03:00",
+      "fim": "2026-12-12T15:20:00-03:00",
+      "local": "Sala 5 Centro di Cultura Italiana",
+      "publico": "Adultos",
+      "com": "Marianna Schneider"
+    },
+    {
+      "id": "frances-tarde",
+      "titulo": "Aula demonstrativa de francês",
+      "categoria": "idiomas",
+      "pais": "franca",
+      "inicio": "2026-12-12T15:00:00-03:00",
+      "fim": "2026-12-12T16:00:00-03:00",
+      "local": "Sala 3 Aliança Francesa",
+      "publico": "A partir de 15 anos",
+      "com": "Lúcia Moutinho"
+    },
+    {
+      "id": "espanhol-tarde",
+      "titulo": "Aula demonstrativa de espanhol",
+      "categoria": "idiomas",
+      "pais": "espanha",
+      "inicio": "2026-12-12T15:00:00-03:00",
+      "fim": "2026-12-12T16:00:00-03:00",
+      "local": "Sala 5 Instituto Cervantes",
+      "publico": "A partir de 15 anos"
+    },
+    {
+      "id": "regina-vogue",
+      "titulo": "Natal Regina Vogue",
+      "subtitulo": "Animação musical",
+      "categoria": "cultura",
+      "pais": "espanha",
+      "inicio": "2026-12-12T15:00:00-03:00",
+      "fim": "2026-12-12T15:40:00-03:00",
+      "local": "Espaço A Fabrika",
+      "publico": "Famílias"
+    },
+    {
+      "id": "coral-bosque-mananciais",
+      "titulo": "Coral Bosque Mananciais",
+      "subtitulo": "Canções natalinas em espanhol",
+      "categoria": "cultura",
+      "pais": "espanha",
+      "inicio": "2026-12-12T15:30:00-03:00",
+      "fim": "2026-12-12T16:00:00-03:00",
+      "local": "Teatro Fabrika",
+      "publico": "Famílias"
+    },
+    {
+      "id": "bricolagem",
+      "titulo": "Bricolagem para crianças: bonecos natalinos",
+      "categoria": "ateliers",
+      "pais": "franca",
+      "inicio": "2026-12-12T15:30:00-03:00",
+      "fim": "2026-12-12T17:00:00-03:00",
+      "local": "Biblioteca Aliança Francesa",
+      "publico": "Crianças de 7 a 10 anos",
+      "vagas": "até 6 crianças",
+      "com": "Fabi Barbosa",
+      "descricao": "Ateliê de maquetes e bonecos natalinos. As crianças aprendem em francês os nomes dos símbolos de Natal e dos materiais usados."
+    },
+    {
+      "id": "atelie-de-vinhos",
+      "titulo": "Ateliê de vinhos",
+      "categoria": "gastronomia",
+      "pais": "franca",
+      "inicio": "2026-12-12T16:30:00-03:00",
+      "fim": "2026-12-12T17:30:00-03:00",
+      "local": "Sala 3 Aliança Francesa",
+      "publico": "A partir de 18 anos",
+      "com": "Juliane Treska"
+    },
+    {
+      "id": "ladies-ensemble",
+      "titulo": "Música instrumental: Ladies Ensemble",
+      "categoria": "cultura",
+      "pais": "espanha",
+      "inicio": "2026-12-12T16:30:00-03:00",
+      "fim": "2026-12-12T17:30:00-03:00",
+      "local": "Teatro Fabrika",
+      "publico": "Famílias"
+    }
+  ],
+  "expositores": {
+    "artesanato": [
+      { "nome": "Glau Artes", "detalhe": "Talheres bordados" },
+      { "nome": "Lucy Artigos", "detalhe": "Decorativos de pano feitos à mão" },
+      { "nome": "Diorgia Carla Wons", "detalhe": "Mosaicos" },
+      { "nome": "Mara Antunes", "detalhe": "Bijuterias" },
+      { "nome": "Paloma Rabello", "detalhe": "Encadernação" },
+      { "nome": "Petit Pavé", "detalhe": "Tisa Kastrup" }
+    ],
+    "gastronomia": [
+      { "nome": "Paisa Café e Bistrô" },
+      { "nome": "Amabile Orgânicos" },
+      { "nome": "Francesca" },
+      { "nome": "Doce Fado" },
+      { "nome": "Bolachas Vovó Elza" },
+      { "nome": "Gelateria Leopoldina" }
+    ]
+  }
+}

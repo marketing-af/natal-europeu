@@ -1,0 +1,386 @@
+/* Barra do topo + S1 Hero */
+
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--topo);
+  padding-inline: var(--margem);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    backdrop-filter 0.3s;
+}
+
+.topo.rolou {
+  background: rgba(42, 2, 4, 0.88);
+  border-bottom-color: rgba(220, 178, 119, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.topo__marca {
+  margin-right: auto;
+  font: 600 1.35rem/1 var(--fonte-serif);
+  color: var(--ouro-500);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.topo.rolou .topo__marca {
+  opacity: 1;
+  transform: none;
+}
+
+.topo__nav {
+  display: none;
+  gap: 24px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.topo__nav a {
+  text-decoration: none;
+  padding-block: 8px;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.topo__nav a:hover {
+  border-bottom-color: var(--ouro-300);
+}
+
+@media (min-width: 640px) {
+  .topo__nav {
+    display: flex;
+  }
+}
+
+/* --- hero ---------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  place-items: start center;
+  padding: calc(var(--topo) + clamp(8px, 3vh, 36px)) var(--margem) 46vw;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(130% 55% at 50% 104%, rgba(150, 78, 24, 0.6), transparent 62%),
+    radial-gradient(70% 50% at 50% 26%, rgba(122, 13, 14, 0.38), transparent 72%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 7px), var(--vinho-900);
+}
+
+.hero__arte {
+  position: absolute;
+  bottom: 0;
+  z-index: -2;
+  width: 64vw;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__arte img {
+  width: 100%;
+}
+
+.hero__arte--esq {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 52%, transparent 98%), linear-gradient(to top, #000 62%, transparent 98%);
+  mask-image: linear-gradient(to right, #000 52%, transparent 98%), linear-gradient(to top, #000 62%, transparent 98%);
+}
+
+.hero__arte--dir {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 52%, transparent 98%), linear-gradient(to top, #000 62%, transparent 98%);
+  mask-image: linear-gradient(to left, #000 52%, transparent 98%), linear-gradient(to top, #000 62%, transparent 98%);
+}
+
+.hero__arte--esq,
+.hero__arte--dir {
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero__neve {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__estrelas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--ouro-300);
+}
+
+.hero__estrelas svg {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--t);
+  height: var(--t);
+  margin: calc(var(--t) / -2);
+  animation: pisca 3.6s ease-in-out var(--d) infinite;
+}
+
+/* celular: só nas bordas, para não encostar no título */
+.hero__estrelas svg:nth-child(1) { --x: 6%; --y: 11%; --t: 16px; --d: 0s; }
+.hero__estrelas svg:nth-child(2) { --x: 4%; --y: 27%; --t: 10px; --d: 1.2s; }
+.hero__estrelas svg:nth-child(3) { --x: 9%; --y: 41%; --t: 12px; --d: 2.1s; }
+.hero__estrelas svg:nth-child(4) { --x: 94%; --y: 9%; --t: 11px; --d: 0.6s; }
+.hero__estrelas svg:nth-child(5) { --x: 96%; --y: 30%; --t: 15px; --d: 1.7s; }
+.hero__estrelas svg:nth-child(6) { --x: 92%; --y: 43%; --t: 9px; --d: 2.6s; }
+
+/* desktop: sobre a árvore e a torre, como na peça do Canva */
+@media (min-width: 900px) {
+  .hero__estrelas svg:nth-child(1) { --x: 11%; --y: 14%; --t: 24px; }
+  .hero__estrelas svg:nth-child(2) { --x: 15.5%; --y: 12%; --t: 16px; }
+  .hero__estrelas svg:nth-child(3) { --x: 22%; --y: 22%; --t: 20px; }
+  .hero__estrelas svg:nth-child(4) { --x: 78%; --y: 13%; --t: 14px; }
+  .hero__estrelas svg:nth-child(5) { --x: 88.500%; --y: 18%; --t: 22px; }
+  .hero__estrelas svg:nth-child(6) { --x: 94%; --y: 30%; --t: 12px; }
+}
+
+@keyframes pisca {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.hero__conteudo {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2.2vh, 20px);
+  width: min(100%, 640px);
+}
+
+.hero__titulo {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2px, 0.8vw, 8px);
+  width: 100%;
+}
+
+.hero__natal {
+  width: min(58%, 340px);
+}
+
+.hero__europeu {
+  width: min(88%, 520px);
+}
+
+.hero__data {
+  font: 500 clamp(1.75rem, 6.4vw, 2.9rem) / 1.1 var(--fonte-serif);
+  color: var(--creme-200);
+}
+
+.hero__onde {
+  font: 700 clamp(0.95rem, 3.4vw, 1.3rem) / 1.3 var(--fonte-sans);
+  color: var(--ouro-500);
+  margin-top: -4px;
+}
+
+.hero__acoes {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 360px);
+  margin-top: 4px;
+}
+
+@media (min-width: 560px) {
+  .hero__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+/* desktop: a arte ocupa as laterais, como na peça 1920×1080 do Canva */
+@media (min-width: 900px) {
+  .hero {
+    place-items: center;
+    padding-bottom: clamp(48px, 8vh, 96px);
+  }
+
+  .hero__arte {
+    width: clamp(280px, 31.5vw, 620px);
+  }
+
+  .hero__arte--esq {
+    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 99%), linear-gradient(to top, #000 70%, transparent 99%);
+    mask-image: linear-gradient(to right, #000 58%, transparent 99%), linear-gradient(to top, #000 70%, transparent 99%);
+  }
+
+  .hero__arte--dir {
+    -webkit-mask-image: linear-gradient(to left, #000 58%, transparent 99%), linear-gradient(to top, #000 70%, transparent 99%);
+    mask-image: linear-gradient(to left, #000 58%, transparent 99%), linear-gradient(to top, #000 70%, transparent 99%);
+  }
+}
+
+/* --- contagem regressiva --------------------------------------------------- */
+
+.contagem {
+  width: 100%;
+}
+
+.contagem__rotulo {
+  margin-bottom: 8px;
+  font: 600 0.72rem/1 var(--fonte-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--creme-200);
+  opacity: 0.85;
+}
+
+.contagem__relogio {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 14px);
+}
+
+.contagem__unidade {
+  display: grid;
+  gap: 7px;
+  min-width: clamp(66px, 19vw, 92px);
+  padding: 12px 6px 10px;
+  border: 1px solid rgba(220, 178, 119, 0.45);
+  border-radius: 12px;
+  background: rgba(42, 2, 4, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.contagem__numero {
+  display: flex;
+  justify-content: center;
+  font: 600 clamp(2.1rem, 9vw, 3.1rem) / 1 var(--fonte-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ouro-500);
+}
+
+.digito {
+  display: inline-grid;
+  overflow: hidden;
+  height: 1em;
+  width: 0.56em;
+}
+
+.digito__face {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.digito__face--sai {
+  animation: digito-sai 0.42s var(--suave) forwards;
+}
+
+.digito__face--entra {
+  animation: digito-entra 0.42s var(--suave);
+}
+
+@keyframes digito-sai {
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes digito-entra {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.contagem__nome {
+  font: 600 0.66rem/1 var(--fonte-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--creme-200);
+}
+
+.contagem__mensagem {
+  font: 600 clamp(1.5rem, 5.6vw, 2.2rem) / 1.15 var(--fonte-serif);
+  color: var(--ouro-200);
+}
+
+/* --- entrada escalonada do hero (só com JS e com movimento liberado) -------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__titulo > img,
+  .js .hero__conteudo > :not(.hero__titulo) {
+    animation: sobe 0.8s var(--suave) both;
+  }
+
+  .js .hero__natal {
+    animation-delay: 0.05s;
+  }
+  .js .hero__europeu {
+    animation-delay: 0.16s;
+  }
+  .js .hero__conteudo > .ornamento {
+    animation-delay: 0.26s;
+  }
+  .js .hero__data {
+    animation-delay: 0.34s;
+  }
+  .js .hero__onde {
+    animation-delay: 0.42s;
+  }
+  .js .hero__conteudo > .selo {
+    animation-delay: 0.5s;
+  }
+  .js .hero__conteudo > .contagem {
+    animation-delay: 0.6s;
+  }
+  .js .hero__acoes {
+    animation-delay: 0.7s;
+  }
+
+  .js .hero__arte {
+    animation: surge 1.4s ease-out both;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__estrelas svg {
+    animation: none;
+    opacity: 0.8;
+  }
+}

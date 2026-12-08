@@ -1,0 +1,127 @@
+/* Página de texto: política de privacidade */
+
+.pagina-texto {
+  background: var(--creme-100);
+  color: var(--tinta);
+}
+
+.pagina-texto :focus-visible {
+  outline-color: var(--vinho-700);
+}
+
+.faixa {
+  background: var(--vinho-900);
+  color: var(--creme-200);
+}
+
+.faixa .largura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  min-height: var(--topo);
+  padding-block: 10px;
+}
+
+.faixa :focus-visible {
+  outline-color: var(--ouro-200);
+}
+
+.faixa__marca {
+  font: 600 1.35rem/1 var(--fonte-serif);
+  color: var(--ouro-500);
+  text-decoration: none;
+}
+
+.faixa__voltar {
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.texto {
+  max-width: 44rem;
+  padding-block: clamp(36px, 7vw, 72px) clamp(48px, 8vw, 96px);
+}
+
+.texto h1 {
+  font: 600 clamp(2.2rem, 6vw, 3.2rem) / 1.05 var(--fonte-serif);
+  color: var(--vinho-700);
+  text-wrap: balance;
+}
+
+.texto__versao {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.texto__resumo {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--ouro-500);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  background: var(--creme-200);
+}
+
+.texto h2 {
+  margin-top: 40px;
+  font: 600 clamp(1.5rem, 4vw, 1.9rem) / 1.15 var(--fonte-serif);
+  color: var(--vinho-700);
+}
+
+.texto h2 + p,
+.texto h2 + ul {
+  margin-top: 12px;
+}
+
+.texto p + p,
+.texto p + ul,
+.texto ul + p {
+  margin-top: 12px;
+}
+
+.texto ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.texto li::marker {
+  color: var(--ouro-600);
+}
+
+.texto a {
+  color: var(--vinho-700);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.texto table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.texto th,
+.texto td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid rgba(122, 13, 14, 0.16);
+  text-align: left;
+  vertical-align: top;
+}
+
+.texto th {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ouro-600);
+}
+
+.texto__tabela {
+  overflow-x: auto;
+}

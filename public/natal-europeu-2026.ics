@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Natal Europeu 2026//Pagina do evento//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:natal-europeu-2026@natal-europeu
+DTSTAMP:20261208T180000Z
+DTSTART:20261212T140000Z
+DTEND:20261212T210000Z
+SUMMARY:Natal Europeu 2026
+LOCATION:Espaço A Fabrika\, Rua Fernando Amaro\, 60\, Alto da XV\, Curitib
+ a - PR
+DESCRIPTION:Feirinha gastronômica e criativa\, teatro\, corais\, música\,
+  aulas experimentais de idiomas e ateliês para crianças e adultos. Entra
+ da gratuita.
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:O Natal Europeu começa às 11h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

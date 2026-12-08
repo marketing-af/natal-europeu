@@ -107,11 +107,12 @@ export function iniciaFormulario(form) {
     nome: campo('nome').value,
     email: campo('email').value,
     whatsapp: campo('whatsapp').value,
+    interesses: [...form.querySelectorAll('[name="interesses"]:checked')].map((c) => c.value),
     consentimento: campo('consentimento').checked,
   });
 
   function mostraErro(nome, mensagem) {
-    const entrada = campo(nome);
+    const entrada = nome === 'interesses' ? form.querySelector('[name="interesses"]') : campo(nome);
     const saida = form.querySelector(`#erro-${nome}`);
     if (!entrada || !saida) return;
     saida.textContent = mensagem;
@@ -121,6 +122,12 @@ export function iniciaFormulario(form) {
 
   // valida ao sair do campo; depois de um erro, revalida enquanto a pessoa corrige
   for (const nome of Object.keys(REGRAS)) {
+    if (nome === 'interesses') {
+      form.addEventListener('change', (e) => {
+        if (e.target.name === 'interesses') mostraErro(nome, REGRAS[nome](leitura()));
+      });
+      continue;
+    }
     const entrada = campo(nome);
     const evento = entrada.type === 'checkbox' ? 'change' : 'blur';
     entrada.addEventListener(evento, () => mostraErro(nome, REGRAS[nome](leitura())));
@@ -192,7 +199,7 @@ export function iniciaFormulario(form) {
     for (const nome of Object.keys(REGRAS)) mostraErro(nome, erros[nome] || '');
     const primeiro = Object.keys(erros)[0];
     if (primeiro) {
-      campo(primeiro).focus();
+      (primeiro === 'interesses' ? form.querySelector('[name="interesses"]') : campo(primeiro)).focus();
       return;
     }
 

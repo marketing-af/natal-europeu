@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { REGRAS, errosDoLead, normalizaWhatsapp, validaLead } from '../src/modules/validacao-lead.js';
 
-const valido = { nome: 'Ana Teste', email: 'ana@exemplo.com.br', whatsapp: '(41) 99999-0000', consentimento: true };
+const valido = { nome: 'Ana Teste', email: 'ana@exemplo.com.br', whatsapp: '(41) 99999-0000', interesses: ['Aliança Francesa'], consentimento: true };
 
 test('lead mínimo válido não tem erros', () => {
   assert.deepEqual(errosDoLead(valido), {});
@@ -48,6 +48,13 @@ test('um DDD 55 (RS) não é confundido com o código do país', () => {
   assert.equal(normalizaWhatsapp('55 3333-0000'), '555533330000');
 });
 
+test('é preciso marcar ao menos uma instituição', () => {
+  assert.ok(REGRAS.interesses({}));
+  assert.ok(REGRAS.interesses({ interesses: [] }));
+  assert.equal(REGRAS.interesses({ interesses: ['Instituto Cervantes'] }), '');
+  assert.equal(validaLead({ ...valido, interesses: [] }).campo, 'interesses');
+});
+
 test('consentimento é obrigatório', () => {
   assert.ok(REGRAS.consentimento({ consentimento: false }));
   assert.ok(REGRAS.consentimento({}));
@@ -55,7 +62,7 @@ test('consentimento é obrigatório', () => {
 });
 
 test('validaLead devolve o primeiro erro, na ordem dos campos', () => {
-  assert.deepEqual(Object.keys(errosDoLead({})), ['nome', 'email', 'whatsapp', 'consentimento']);
+  assert.deepEqual(Object.keys(errosDoLead({})), ['nome', 'email', 'whatsapp', 'interesses', 'consentimento']);
   assert.equal(validaLead({}).campo, 'nome');
   assert.equal(validaLead({ ...valido, email: 'x' }).campo, 'email');
   assert.equal(validaLead({ ...valido, whatsapp: '12' }).campo, 'whatsapp');

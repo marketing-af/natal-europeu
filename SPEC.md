@@ -371,7 +371,7 @@ As fontes divergem entre si. **Valor-base** é o que a LP usa até a confirmaç�
 | 1 | Endereço do Espaço A Fabrika | Rua Fernando Amaro, 60 · Alto da XV | É o que AF e Cervantes publicam na programação (07/12). O site antigo do espaço traz 154. | não |
 | 2 | Política de privacidade | `/privacidade.html` | Resolvido: política própria do evento, cobrindo todas as instituições. **Confirmar** administradora, e-mail de contato e data de exclusão em `instituicoes.json` → `privacidade`. Recomendável revisão jurídica. | não |
 | 3 | **Domínio / URL final da LP** | — | Vercel. Impressos com "QR A CONFIRMAR" dependem da URL de produção | **sim** |
-| 4 | Coral Italiano: horário | 13h–13h30 | 13h30 (aba Itália) · 13h (grade do auditório) · "Horário a confirmar" (outra versão do Canva) | não (selo) |
+| 4 | ~~Coral Italiano: horário~~ | 13h–13h30 | Selo "a confirmar" removido a pedido do marketing em 09/12 | — |
 | 5 | O Pequeno Príncipe: sala | Sala 10 AF | Sala 3 AF (aba França e outra versão do Canva) | não |
 | 6 | Aulas demonstrativas de francês: sala | Sala 3 AF | Sala 10 AF (aba França e outra versão do Canva) | não |
 | 7 | Aulas demonstrativas de espanhol: sala | Sala 5 Instituto Cervantes | "Sala a confirmar" (outra versão do Canva) | não |
@@ -421,7 +421,7 @@ Sábado, 12 de dezembro de 2026 · Espaço A Fabrika. ⚠️ indica pendência d
 |---|---|---|---|---|
 | 11h30–12h | Grupo de Sopros Bosque Mananciais | Teatro Fabrika | Espanha | Família |
 | 12h–17h | DJ Selecta Manzana ⚠️10 | Feira | Todos | — |
-| 13h–13h30 | Coral Italiano de Santa Felicidade ⚠️4 | Teatro Fabrika | Itália | Família |
+| 13h–13h30 | Coral Italiano de Santa Felicidade | Teatro Fabrika | Itália | Família |
 | 14h–15h | *Noël en famille… ou pas !*: espetáculo teatral ⚠️11 | Teatro Fabrika | França | — |
 | 15h–15h40 | Natal Regina Vogue: animação musical | Vários espaços da A Fabrika | Espanha | Família |
 | 15h30–16h | Coral Bosque Mananciais: canções natalinas em espanhol | Teatro Fabrika | Espanha | Família |
